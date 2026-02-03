@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "top=true,bottom=true": {
+      "model": "simplemod:block/brown_painted_brick_bottom"
+    },
+    "top=true,bottom=false": {
+      "model": "simplemod:block/brown_painted_brick_top"
+    },
+    "top=false,bottom=true": {
+      "model": "simplemod:block/brown_painted_brick_bottom"
+    },
+    "top=false,bottom=false": {
+      "model": "simplemod:block/brown_decorated_brick"
+    }
+  }
+}

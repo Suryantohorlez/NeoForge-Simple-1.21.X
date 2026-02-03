@@ -1,0 +1,22 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "layer0": "simplemod:block/millenaire/white_painted_brick",
+    "layer1": "simplemod:block/millenaire/white_decorated_brick",
+    "particle": "simplemod:block/millenaire/white_decorated_brick"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer1" },
+        "east":  { "texture": "#layer1" },
+        "south": { "texture": "#layer1" },
+        "west":  { "texture": "#layer1" },
+        "up":    { "texture": "#layer0" },
+        "down":  { "texture": "#layer0" }
+      }
+    }
+  ]
+}

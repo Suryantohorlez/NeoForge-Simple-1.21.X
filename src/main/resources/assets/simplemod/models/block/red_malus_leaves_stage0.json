@@ -1,0 +1,6 @@
+{
+  "parent": "block/leaves",
+    "textures": {
+      "all": "simplemod:block/malus/malus_leaves/malus_leaves"
+    }
+}

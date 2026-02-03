@@ -1,0 +1,22 @@
+{
+  "parent": "block/leaves",
+    "textures": {
+      "layer0": "simplemod:block/malus/malus_leaves/malus_leaves",
+      "layer1": "simplemod:block/malus/malus_leaves/red_apple_malus_leaves",
+      "particle": "simplemod:block/malus/malus_leaves/malus_leaves"
+    },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer1" },
+        "east":  { "texture": "#layer1" },
+        "south": { "texture": "#layer1" },
+        "west":  { "texture": "#layer1" },
+        "up":    { "texture": "#layer0" },
+        "down":  { "texture": "#layer0" }
+      }
+    }
+  ]
+}

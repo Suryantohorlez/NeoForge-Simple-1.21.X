@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "age=0,variant=1": { "model": "simplemod:block/red_malus_leaves_stage0"},
+    "age=1,variant=1": {"model": "simplemod:block/red_malus_leaves_stage1"},
+    "age=2,variant=1": {"model": "simplemod:block/green_malus_leaves_stage2"}
+  }
+}

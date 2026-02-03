@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "simplemod:block/malus/malus_log",
+    "side": "simplemod:block/malus/malus_log"
+  }
+}

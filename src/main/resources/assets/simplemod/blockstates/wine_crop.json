@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "half=lower,age=0": { "model": "simplemod:block/wine_crop_lower_0" },
+    "half=lower,age=1": { "model": "simplemod:block/wine_crop_lower_1" },
+
+    "half=upper,age=0": { "model": "simplemod:block/wine_crop_upper_0" },
+    "half=upper,age=1": { "model": "simplemod:block/wine_crop_upper_1" }
+  }
+}
