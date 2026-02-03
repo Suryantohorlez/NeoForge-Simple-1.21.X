@@ -67,6 +67,7 @@ public class SimpleMod {
             event.accept(ModItems.WATER_DETECTOR);
             event.accept(ModItems.HEARTH_STONE);
             event.accept(ModItems.PAINT_BRUSH);
+            event.accept(ModItems.STONE_HAMMER);
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {

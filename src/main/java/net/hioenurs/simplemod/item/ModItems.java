@@ -100,6 +100,8 @@ public class ModItems {
             () -> new HearthStoneItem(new Item.Properties(), ModBlocks.BISMUTH_BLOCK.get()));
     public static final DeferredItem<Item> PAINT_BRUSH = ITEMS.register("paint_brush",
             () -> new BiomeChangeItem(new Item.Properties().durability(32)));
+    public static final DeferredItem<Item> STONE_HAMMER = ITEMS.register("stone_hammer",
+            () -> new BridgeBuildItem(new Item.Properties().durability(32)));
 
     //Custom fruits
     public static final DeferredItem<Item> GREEN_APPLE = ITEMS.register("green_apple",

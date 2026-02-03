@@ -37,6 +37,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicDirectoryItem(ModItems.LAVA_DETECTOR.get(), "custom_item");
         basicDirectoryItem(ModItems.WATER_DETECTOR.get(), "custom_item");
         basicDirectoryItem(ModItems.PAINT_BRUSH.get(), "custom_item");
+        basicDirectoryItem(ModItems.STONE_HAMMER.get(), "custom_item");
 
         basicItem(ModItems.ADAMANTIUM_INGOT.get());
         basicItem(ModItems.AZERITE_SHARD.get());
