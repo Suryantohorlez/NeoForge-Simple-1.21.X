@@ -1,0 +1,6 @@
+{
+  "parent": "painting_variant/generated",
+  "textures": {
+    "layer0": "simplemod:item/millenaire/byzantine_icon_small"
+  }
+}

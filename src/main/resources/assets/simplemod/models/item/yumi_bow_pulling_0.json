@@ -1,0 +1,6 @@
+{
+  "parent": "simplemod:item/yumi_bow",
+  "textures": {
+    "layer0": "simplemod:item/millenaire/yumi_bow_0"
+  }
+}

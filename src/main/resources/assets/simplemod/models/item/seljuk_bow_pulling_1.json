@@ -1,0 +1,6 @@
+{
+  "parent": "simplemod:item/seljuk_bow",
+  "textures": {
+    "layer0": "simplemod:item/millenaire/seljuk_bow_1"
+  }
+}

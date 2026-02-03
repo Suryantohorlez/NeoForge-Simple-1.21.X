@@ -1,35 +1,23 @@
 package net.hioenurs.simplemod;
 
-import net.hioenurs.simplemod.item.ModItems;
-import org.slf4j.Logger;
-
 import com.mojang.logging.LogUtils;
-
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
+import net.hioenurs.simplemod.block.ModBlocks;
+import net.hioenurs.simplemod.component.ModDataComponents;
+import net.hioenurs.simplemod.entity.ModEntities;
+import net.hioenurs.simplemod.event.BounceHandler;
+import net.hioenurs.simplemod.item.ModCreativeModeTabs;
+import net.hioenurs.simplemod.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(SimpleMod.MODID)
@@ -49,9 +37,18 @@ public class SimpleMod {
         NeoForge.EVENT_BUS.register(this);
 
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
+        ModCreativeModeTabs.register(modEventBus);
+
+        ModDataComponents.register(modEventBus);
+        ModEntities.register(modEventBus);
+
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
+
+        // Register gameplay logic (events)
+        BounceHandler.init();
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -63,18 +60,27 @@ public class SimpleMod {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.BISMUTH_INGOT);
-            event.accept(ModItems.BISMUTH_NUGGET);
-            event.accept(ModItems.RAW_BISMUTH);
-            event.accept(ModItems.TIN_INGOT);
-            event.accept(ModItems.TIN_NUGGET);
-            event.accept(ModItems.RAW_TIN);
-            event.accept(ModItems.BRONZE_INGOT);
-            event.accept(ModItems.BRONZE_NUGGET);
-            event.accept(ModItems.BRASS_INGOT);
-            event.accept(ModItems.BRASS_NUGGET);
-            event.accept(ModItems.COPPER_NUGGET);
+        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.CHISEL);
+            event.accept(ModItems.METAL_DETECTOR);
+            event.accept(ModItems.LAVA_DETECTOR);
+            event.accept(ModItems.WATER_DETECTOR);
+            event.accept(ModItems.HEARTH_STONE);
+            event.accept(ModItems.PAINT_BRUSH);
+        }
+
+        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.BISMUTH_BLOCK);
+        }
+
+        if(event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(ModItems.GREEN_APPLE);
+            event.accept(ModItems.YELLOW_APPLE);
+            event.accept(ModItems.HALF_APPLE);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
+            event.accept(ModItems.ALLIANCE_LOGO_BANNER_PATTERN);
         }
     }
 

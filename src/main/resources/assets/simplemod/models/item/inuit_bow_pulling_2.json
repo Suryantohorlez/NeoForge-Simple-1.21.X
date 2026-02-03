@@ -1,0 +1,6 @@
+{
+  "parent": "simplemod:item/inuit_bow",
+  "textures": {
+    "layer0": "simplemod:item/millenaire/inuit_bow_2"
+  }
+}
