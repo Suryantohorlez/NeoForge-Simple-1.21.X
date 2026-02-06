@@ -169,7 +169,8 @@ public class BridgeBuildItem extends Item {
          answer = level.getBlockState(pos).is(Blocks.WATER) ||
                 level.getBlockState(pos).is(Blocks.SEAGRASS) ||
                 level.getBlockState(pos).is(Blocks.TALL_SEAGRASS) ||
-                level.getBlockState(pos).is(Blocks.SEA_PICKLE);
+                level.getBlockState(pos).is(Blocks.SEA_PICKLE) ||
+                level.getBlockState(pos).is(Blocks.KELP_PLANT);
          return answer;
     }
 }
