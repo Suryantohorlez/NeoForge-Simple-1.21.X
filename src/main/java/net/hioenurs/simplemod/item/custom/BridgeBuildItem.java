@@ -13,165 +13,132 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 
 public class BridgeBuildItem extends Item {
-    public BridgeBuildItem(Properties properties) { super(properties); }
-
-    @Override
-    public InteractionResult useOn(UseOnContext ctx){
-        Level level = ctx.getLevel();
-        BlockPos pos = ctx.getClickedPos();
-
-
-        if (level.isClientSide) return InteractionResult.SUCCESS; // client: let server handle logic
-
-        Player player = ctx.getPlayer();
-
-        if (!level.getBlockState(pos).is(Blocks.AIR) && !level.getBlockState(pos).is(Blocks.WATER)
-                && !level.getBlockState(pos).is(Blocks.FIRE)) {
-
-            if (level.getBlockState(pos.north()).is(Blocks.WATER)
-                    || level.getBlockState(pos.north()).is(Blocks.SEAGRASS)) {
-
-                int k = 0;
-                BlockPos nextpos = pos;
-
-                level.setBlock(pos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-                level.setBlock(pos.above().west(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-                level.setBlock(pos.above().east(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-
-                while(level.getBlockState(nextpos.north()).is(Blocks.WATER) ||
-                        level.getBlockState(nextpos.north()).is(Blocks.SEAGRASS)) {
-                    k++;
-                    nextpos = nextpos.north();
-                    level.setBlock(nextpos.above(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().west(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().east(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                }
-
-                nextpos = nextpos.north();
-                level.setBlock(nextpos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-                level.setBlock(nextpos.above().west(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-                level.setBlock(nextpos.above().east(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-                player.sendSystemMessage(Component.literal("the water is " + k + " blocks long"));
-
-                ctx.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ctx.getPlayer(),
-                        item -> ctx.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
-
-            } else if (level.getBlockState(pos.east()).is(Blocks.WATER) ||
-                    level.getBlockState(pos.east()).is(Blocks.SEAGRASS)) {
-
-                level.setBlock(pos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-                level.setBlock(pos.above().north(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-                level.setBlock(pos.above().south(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-
-                int k = 0;
-                BlockPos nextpos = pos;
-                while(level.getBlockState(nextpos.east()).is(Blocks.WATER) ||
-                        level.getBlockState(nextpos.east()).is(Blocks.SEAGRASS)) {
-                    k++;
-                    nextpos = nextpos.east();
-                    level.setBlock(nextpos.above(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().north(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().south(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                }
-                player.sendSystemMessage(Component.literal("the water is " + k + " blocks long"));
-                nextpos = nextpos.east();
-                level.setBlock(nextpos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                level.setBlock(nextpos.above().north(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                level.setBlock(nextpos.above().south(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                ctx.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ctx.getPlayer(),
-                        item -> ctx.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
-
-            } else if (level.getBlockState(pos.south()).is(Blocks.WATER) ||
-                    level.getBlockState(pos.south()).is(Blocks.SEAGRASS)) {
-
-                level.setBlock(pos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-                level.setBlock(pos.above().west(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-                level.setBlock(pos.above().east(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.SOUTH), 3);
-
-                int k = 0;
-                BlockPos nextpos = pos;
-                while(level.getBlockState(nextpos.south()).is(Blocks.WATER) ||
-                        level.getBlockState(nextpos.south()).is(Blocks.SEAGRASS)) {
-                    k++;
-                    nextpos = nextpos.south();
-                    level.setBlock(nextpos.above(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().west(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().east(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                }
-                player.sendSystemMessage(Component.literal("the water is " + k + " blocks long"));
-
-                nextpos = nextpos.south();
-                level.setBlock(nextpos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-                level.setBlock(nextpos.above().west(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-                level.setBlock(nextpos.above().east(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.NORTH), 3);
-                ctx.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ctx.getPlayer(),
-                        item -> ctx.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
-            } else if (checkWaterBlockstate(level, pos.west())){
-
-                level.setBlock(pos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                level.setBlock(pos.above().north(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                level.setBlock(pos.above().south(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.WEST), 3);
-                int k = 0;
-                BlockPos nextpos = pos;
-                while(checkWaterBlockstate(level, nextpos.west())) {
-                    k++;
-                    nextpos = nextpos.west();
-                    level.setBlock(nextpos.above(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().north(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                    level.setBlock(nextpos.above().south(), Blocks.OAK_PLANKS.defaultBlockState(), 3);
-                }
-                player.sendSystemMessage(Component.literal("the water is " + k + " blocks long"));
-
-                nextpos = nextpos.west();
-                level.setBlock(nextpos.above(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-                level.setBlock(nextpos.above().north(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-                level.setBlock(nextpos.above().south(), Blocks.OAK_STAIRS.defaultBlockState()
-                        .setValue(StairBlock.FACING, Direction.EAST), 3);
-                ctx.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ctx.getPlayer(),
-                        item -> ctx.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
-            } else {
-                player.sendSystemMessage(Component.literal("no water found next to block! " +
-                        "Click middle block next to water, remove all plants that are in the water"));
-                return InteractionResult.PASS;
-            }
-            return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.PASS;
+    public BridgeBuildItem(Properties properties) {
+        super(properties);
     }
 
-    private boolean checkWaterBlockstate(Level level, BlockPos pos) {
-        Boolean answer;
-         answer = level.getBlockState(pos).is(Blocks.WATER) ||
-                level.getBlockState(pos).is(Blocks.SEAGRASS) ||
-                level.getBlockState(pos).is(Blocks.TALL_SEAGRASS) ||
-                level.getBlockState(pos).is(Blocks.SEA_PICKLE) ||
-                level.getBlockState(pos).is(Blocks.KELP_PLANT);
-         return answer;
+    @Override
+    public InteractionResult useOn(UseOnContext ctx) {
+
+        Level level = ctx.getLevel();
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+
+        BlockPos pos = ctx.getClickedPos();
+        Player player = ctx.getPlayer();
+        if (player == null) return InteractionResult.PASS;
+
+        //find water direction
+        Direction direction = null;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (isWater(level, pos.relative(d))) {
+                direction = d;
+                break;
+            }
+        }
+
+        if (direction == null) {
+            player.sendSystemMessage(Component.literal("No water found next to block!"));
+            return InteractionResult.PASS;
+        }
+
+        // Scan water length
+        int waterlength = 0;
+        BlockPos scanPos = pos;
+
+        while (isWater(level, scanPos.relative(direction))) {
+            scanPos = scanPos.relative(direction);
+            waterlength++;
+        }
+
+        if (waterlength == 0) {
+            player.sendSystemMessage(Component.literal("Water too short."));
+            return InteractionResult.FAIL;
+        }
+
+        int totalPlanks = waterlength * 3;
+        int totalStairs = 6;
+
+        // Remove materials (unless creative)
+        if (!player.getAbilities().instabuild) {
+            if (!removeItems(player, Blocks.OAK_PLANKS.asItem(), totalPlanks) ||
+                    !removeItems(player, Blocks.OAK_STAIRS.asItem(), totalStairs)) {
+
+                player.sendSystemMessage(Component.literal("Not enough materials!"));
+                return InteractionResult.FAIL;
+            }
+        }
+
+        Direction left = direction.getCounterClockWise();
+        Direction right = direction.getClockWise();
+
+        // Start stairs
+        BlockPos start = pos.above();
+        placeStairs(level, start, direction);
+        placeStairs(level, start.relative(left), direction);
+        placeStairs(level, start.relative(right), direction);
+
+        // Middle planks
+        BlockPos buildPos = pos;
+
+        for (int i = 0; i < waterlength; i++) {
+            buildPos = buildPos.relative(direction);
+            BlockPos above = buildPos.above();
+
+            level.setBlock(above, Blocks.OAK_PLANKS.defaultBlockState(), 3);
+            level.setBlock(above.relative(left), Blocks.OAK_PLANKS.defaultBlockState(), 3);
+            level.setBlock(above.relative(right), Blocks.OAK_PLANKS.defaultBlockState(), 3);
+        }
+
+        // End stairs
+        BlockPos end = buildPos.relative(direction).above();
+        Direction opposite = direction.getOpposite();
+
+        placeStairs(level, end, opposite);
+        placeStairs(level, end.relative(left), opposite);
+        placeStairs(level, end.relative(right), opposite);
+
+        // Damage tool
+        ctx.getItemInHand().hurtAndBreak(1, (ServerLevel) level, player,
+                item -> player.onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
+
+        player.sendSystemMessage(Component.literal("Bridge length: " + waterlength));
+
+        return InteractionResult.SUCCESS;
+    }
+
+    // Water/WaterLogged checker
+    private boolean isWater(Level level, BlockPos pos) {
+        return level.getFluidState(pos).is(Fluids.WATER);
+    }
+
+    // Stair placing helper
+    private void placeStairs(Level level, BlockPos pos, Direction facing) {
+        level.setBlock(pos,
+                Blocks.OAK_STAIRS.defaultBlockState()
+                        .setValue(StairBlock.FACING, facing), 3);
+    }
+
+    private boolean removeItems(Player player, Item item, int amount) {
+        int remaining = amount;
+
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            var stack = player.getInventory().getItem(i);
+
+            if (stack.getItem() == item) {
+                int taken = Math.min(stack.getCount(), remaining);
+                stack.shrink(taken);
+                remaining -= taken;
+
+                if (remaining <= 0) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }
 
