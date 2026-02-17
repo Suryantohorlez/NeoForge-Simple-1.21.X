@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_lamp_1",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136487,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

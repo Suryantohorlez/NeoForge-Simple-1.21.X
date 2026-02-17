@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_sheperd_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136505,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

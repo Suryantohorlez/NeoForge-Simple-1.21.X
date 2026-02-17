@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_small_farm_4",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136509,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

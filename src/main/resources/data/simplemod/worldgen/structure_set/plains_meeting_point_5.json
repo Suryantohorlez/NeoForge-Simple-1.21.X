@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_meeting_point_5",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136504,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}
