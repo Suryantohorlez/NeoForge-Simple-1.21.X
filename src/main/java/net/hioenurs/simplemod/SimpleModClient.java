@@ -3,10 +3,12 @@ package net.hioenurs.simplemod;
 import net.hioenurs.simplemod.block.ModBlocks;
 import net.hioenurs.simplemod.entity.ModEntities;
 import net.hioenurs.simplemod.entity.client.BuilderRenderer;
+import net.hioenurs.simplemod.entity.client.GuardRenderer;
 import net.hioenurs.simplemod.item.ModItemProperties;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.PillagerRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -34,5 +36,6 @@ public class SimpleModClient {
         ModItemProperties.addCustomItemProperties();
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.ICE_BRICK.get(), RenderType.translucent());
         EntityRenderers.register(ModEntities.BUILDER.get(), BuilderRenderer::new);
+        EntityRenderers.register(ModEntities.GUARD_ILLAGER.get(), GuardRenderer::new);
     }
 }
