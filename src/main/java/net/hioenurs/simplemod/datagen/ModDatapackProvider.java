@@ -1,6 +1,7 @@
 package net.hioenurs.simplemod.datagen;
 
 import net.hioenurs.simplemod.SimpleMod;
+import net.hioenurs.simplemod.entity.villagers.ModVillagerTypeBootstrap;
 import net.hioenurs.simplemod.worldgen.ModBiomeModifiers;
 import net.hioenurs.simplemod.worldgen.ModConfiguredFeatures;
 import net.hioenurs.simplemod.worldgen.ModPlacedFeatures;
@@ -19,6 +20,7 @@ public class ModDatapackProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
             .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
             .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);
+
 
     public ModDatapackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(SimpleMod.MODID));

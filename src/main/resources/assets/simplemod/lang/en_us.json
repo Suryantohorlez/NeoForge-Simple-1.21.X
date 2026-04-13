@@ -196,6 +196,15 @@
   "block.simplemod.ornamented_mudbrick": "Ornamented Mud Brick",
   "block.simplemod.ice_brick": "Ice Brick",
   "block.simplemod.snow_brick": "Snow Brick",
+  "block.simplemod.rosetta_stained_glass_windows_center": "Rosetta Stained Glass Centerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_left": "Rosetta Stained Glass Bottom Centerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_top": "Rosetta Stained Glass Top Centerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_right": "Rosetta Stained Glass Right Centerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_bottom": "Rosetta Stained Glass Bottom Centerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_left_bottom_corner": "Rosetta Stained Glass Bottom Left Cornerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_left_top_corner": "Rosetta Stained Glass Top Left Cornerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_right_bottom_corner": "Rosetta Stained Glass Bottom Right Cornerpiece",
+  "block.simplemod.rosetta_stained_glass_windows_right_top_corner": "Rosetta Stained Glass Top Right Cornerpiece",
 
   "block.simplemod.sod_acacia_planks": "Sod Acacia Planks",
   "block.simplemod.sod_bamboo_planks": "Sod Bamboo Planks",
@@ -297,6 +306,8 @@
   "block.simplemod.silver_painted_wall": "Silver Painted Wall",
   "block.simplemod.white_painted_wall": "White Painted Wall",
   "block.simplemod.yellow_painted_wall": "Yellow Painted Wall",
+
+  "block.simplemod.yellow_stained_glass_windows": "Yellow Windows",
 
   "block.simplemod.millenaire_rice_crop": "Rice Crop",
 

@@ -1,7 +1,7 @@
 package net.hioenurs.simplemod.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.hioenurs.simplemod.entity.custom.GuardIllager;
+import net.hioenurs.simplemod.entity.villagers.guards.GuardVillager;
 import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -10,21 +10,24 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
 
-public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalModel<T> implements ArmedModel, HeadedModel {
+public class GuardIllagerModel <T extends GuardVillager> extends HierarchicalModel<T> implements ArmedModel, HeadedModel, VillagerHeadModel {
     private final ModelPart root;
     private final ModelPart head;
     private final ModelPart hat;
+    //private final ModelPart hatRim;
     private final ModelPart arms;
     private final ModelPart leftLeg;
     private final ModelPart rightLeg;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
+    protected final ModelPart nose;
 
     public GuardIllagerModel(ModelPart root) {
         this.root = root;
         this.head = root.getChild("head");
         this.hat = this.head.getChild("hat");
-        this.hat.visible = false;
+        //this.hatRim = this.hat.getChild("hat_rim");
+        this.nose = this.head.getChild("nose");
         this.arms = root.getChild("arms");
         this.leftLeg = root.getChild("left_leg");
         this.rightLeg = root.getChild("right_leg");
@@ -36,11 +39,12 @@ public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalMode
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
         PartDefinition partdefinition1 = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F), PartPose.offset(0.0F, 0.0F, 0.0F));
-        partdefinition1.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 12.0F, 8.0F, new CubeDeformation(0.45F)), PartPose.ZERO);
+        PartDefinition partdefinition2 = partdefinition1.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8.0F, 10.0F, 8.0F, new CubeDeformation(0.51F)), PartPose.ZERO);
+        //partdefinition2.addOrReplaceChild("hat_rim", CubeListBuilder.create().texOffs(30, 47).addBox(-8.0F, -8.0F, -6.0F, 16.0F, 16.0F, 1.0F), PartPose.rotation((-(float)Math.PI / 2F), 0.0F, 0.0F));
         partdefinition1.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(24, 0).addBox(-1.0F, -1.0F, -6.0F, 2.0F, 4.0F, 2.0F), PartPose.offset(0.0F, -2.0F, 0.0F));
         partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 20).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 12.0F, 6.0F).texOffs(0, 38).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 20.0F, 6.0F, new CubeDeformation(0.5F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-        PartDefinition partdefinition2 = partdefinition.addOrReplaceChild("arms", CubeListBuilder.create().texOffs(44, 22).addBox(-8.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F).texOffs(40, 38).addBox(-4.0F, 2.0F, -2.0F, 8.0F, 4.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 3.0F, -1.0F, -0.75F, 0.0F, 0.0F));
-        partdefinition2.addOrReplaceChild("left_shoulder", CubeListBuilder.create().texOffs(44, 22).mirror().addBox(4.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F), PartPose.ZERO);
+        PartDefinition partdefinition3 = partdefinition.addOrReplaceChild("arms", CubeListBuilder.create().texOffs(44, 22).addBox(-8.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F).texOffs(40, 38).addBox(-4.0F, 2.0F, -2.0F, 8.0F, 4.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 3.0F, -1.0F, -0.75F, 0.0F, 0.0F));
+        partdefinition3.addOrReplaceChild("left_shoulder", CubeListBuilder.create().texOffs(44, 22).mirror().addBox(4.0F, -2.0F, -2.0F, 4.0F, 8.0F, 4.0F), PartPose.ZERO);
         partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 22).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F), PartPose.offset(-2.0F, 12.0F, 0.0F));
         partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 22).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F), PartPose.offset(2.0F, 12.0F, 0.0F));
         partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 46).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F), PartPose.offset(-5.0F, 2.0F, 0.0F));
@@ -83,14 +87,14 @@ public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalMode
             this.leftLeg.zRot = 0.0F;
         }
 
-        GuardIllager.IllagerArmPose abstractillager$illagerarmpose = entity.getArmPose();
-        if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.ATTACKING) {
+        GuardVillager.IllagerArmPose abstractillager$illagerarmpose = entity.getArmPose();
+        if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.ATTACKING) {
             if (entity.getMainHandItem().isEmpty()) {
                 AnimationUtils.animateZombieArms(this.leftArm, this.rightArm, true, this.attackTime, ageInTicks);
             } else {
                 AnimationUtils.swingWeaponDown(this.rightArm, this.leftArm, entity, this.attackTime, ageInTicks);
             }
-        } else if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.SPELLCASTING) {
+        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.SPELLCASTING) {
             this.rightArm.z = 0.0F;
             this.rightArm.x = -5.0F;
             this.leftArm.z = 0.0F;
@@ -101,17 +105,17 @@ public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalMode
             this.leftArm.zRot = -2.3561945F;
             this.rightArm.yRot = 0.0F;
             this.leftArm.yRot = 0.0F;
-        } else if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.BOW_AND_ARROW) {
+        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.BOW_AND_ARROW) {
             this.rightArm.yRot = -0.1F + this.head.yRot;
             this.rightArm.xRot = (-(float)Math.PI / 2F) + this.head.xRot;
             this.leftArm.xRot = -0.9424779F + this.head.xRot;
             this.leftArm.yRot = this.head.yRot - 0.4F;
             this.leftArm.zRot = ((float)Math.PI / 2F);
-        } else if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.CROSSBOW_HOLD) {
+        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSBOW_HOLD) {
             AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, true);
-        } else if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.CROSSBOW_CHARGE) {
+        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSBOW_CHARGE) {
             AnimationUtils.animateCrossbowCharge(this.rightArm, this.leftArm, entity, true);
-        } else if (abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.CELEBRATING) {
+        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CELEBRATING) {
             this.rightArm.z = 0.0F;
             this.rightArm.x = -5.0F;
             this.rightArm.xRot = Mth.cos(ageInTicks * 0.6662F) * 0.05F;
@@ -124,7 +128,7 @@ public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalMode
             this.leftArm.yRot = 0.0F;
         }
 
-        boolean flag = abstractillager$illagerarmpose == GuardIllager.IllagerArmPose.CROSSED;
+        boolean flag = abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSED;
         this.arms.visible = flag;
         this.leftArm.visible = !flag;
         this.rightArm.visible = !flag;
@@ -145,5 +149,12 @@ public class GuardIllagerModel <T extends GuardIllager> extends HierarchicalMode
     public void translateToHand(HumanoidArm side, PoseStack poseStack) {
         this.getArm(side).translateAndRotate(poseStack);
     }
+
+    public void hatVisible(boolean visible) {
+        this.head.visible = visible;
+        this.hat.visible = visible;
+        //this.hatRim.visible = visible;
+    }
+
 }
 

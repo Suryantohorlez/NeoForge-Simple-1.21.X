@@ -35,7 +35,33 @@ public class SimpleModClient {
         // Some client setup code
         ModItemProperties.addCustomItemProperties();
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.ICE_BRICK.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_BOTTOM_CORNER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_TOP_CORNER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_BOTTOM_CORNER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_TOP_CORNER.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_TOP.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_BOTTOM.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLUE_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLUE_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.RED_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.RED_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WHITE_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.WHITE_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_RED_STAINED_GLASS_WINDOWS.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.YELLOW_RED_STAINED_GLASS_PANE_WINDOWS.get(), RenderType.translucent());
         EntityRenderers.register(ModEntities.BUILDER.get(), BuilderRenderer::new);
-        EntityRenderers.register(ModEntities.GUARD_ILLAGER.get(), GuardRenderer::new);
+        EntityRenderers.register(ModEntities.GUARD_VILLAGER.get(), GuardRenderer::new);
+        EntityRenderers.register(ModEntities.ARCHER_VILLAGER.get(), GuardRenderer::new);
+        EntityRenderers.register(ModEntities.SWORDMAN_VILLAGER.get(), GuardRenderer::new);
+        EntityRenderers.register(ModEntities.LUMBERJACK_VILLAGER.get(), GuardRenderer::new);
     }
 }

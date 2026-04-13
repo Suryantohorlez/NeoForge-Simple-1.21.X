@@ -1,0 +1,24 @@
+{
+  "parent": "block/block",
+    "textures": {
+      "layer0": "simplemod:block/millenaire/rosetta_stained_glass_windows_left",
+      "layer1": "simplemod:block/millenaire/rosetta_stained_glass_windows_right",
+      "layer2": "simplemod:block/millenaire/rosetta_stained_glass_windows_top",
+      "layer3": "simplemod:block/millenaire/rosetta_stained_glass_windows_bottom",
+      "particle": "simplemod:block/millenaire/rosetta_stained_glass_windows_center"
+    },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer2" },
+        "east":  { "texture": "#layer2" },
+        "south": { "texture": "#layer2" },
+        "west":  { "texture": "#layer2" },
+        "up":    { "texture": "#layer1" },
+        "down":  { "texture": "#layer1" }
+      }
+    }
+  ]
+}

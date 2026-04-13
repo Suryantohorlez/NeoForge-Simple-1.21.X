@@ -1,18 +1,21 @@
 package net.hioenurs.simplemod.entity.ai;
 
 import net.hioenurs.simplemod.entity.custom.BuilderEntity;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.util.EnumSet;
 
 public class BuilderGoal extends Goal {
     private final BuilderEntity builder;
-    private int tickDelay = 0;
+    public final ResourceKey<Structure> structureKey;
 
-    public BuilderGoal(BuilderEntity builder) {
+    public BuilderGoal(BuilderEntity builder, ResourceKey<Structure> structureKey) {
         this.builder = builder;
+        this.structureKey = structureKey;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
     @Override
@@ -36,5 +39,6 @@ public class BuilderGoal extends Goal {
         // Place the block
         builder.level().setBlock(next.pos(), next.state(), 3);
         builder.swing(InteractionHand.MAIN_HAND);
+
     }
 }

@@ -1,10 +1,9 @@
-package net.hioenurs.simplemod.entity.custom;
+package net.hioenurs.simplemod.entity.villagers.guards;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -27,27 +26,28 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.biome.Biome;
+
+import static net.minecraft.world.entity.npc.VillagerType.*;
 
 
-public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
+public class GuardVillager extends AbstractIllager implements CrossbowAttackMob {
 
     private static final EntityDataAccessor<Boolean> IS_CHARGING_CROSSBOW =
-            SynchedEntityData.defineId(GuardIllager.class, EntityDataSerializers.BOOLEAN);
+            SynchedEntityData.defineId(GuardVillager.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<VillagerData> DATA_GUARD_DATA =
-            SynchedEntityData.defineId(GuardIllager.class, EntityDataSerializers.VILLAGER_DATA);
+            SynchedEntityData.defineId(GuardVillager.class, EntityDataSerializers.VILLAGER_DATA);
 
-    public GuardIllager(EntityType<? extends GuardIllager> type, Level level) {
+    public GuardVillager(EntityType<? extends GuardVillager> type, Level level) {
         super(type, level);
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
-        this.setCanPickUpLoot(false); // prevents picking up banners
+        this.setCanPickUpLoot(true); // prevents picking up banners
     }
 
     // Attributes
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 24.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.35D)
+                .add(Attributes.MOVEMENT_SPEED, (double) 0.35F)
                 .add(Attributes.ATTACK_DAMAGE, 5.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D);
     }
@@ -64,12 +64,12 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
 
         // Target hostile mobs
         this.targetSelector.addGoal(1,
-                new HurtByTargetGoal(this).setAlertOthers(GuardIllager.class));
+                new HurtByTargetGoal(this).setAlertOthers(GuardVillager.class));
         this.targetSelector.addGoal(2,
                 new NearestAttackableTargetGoal<>(this, Monster.class, true,
-                        target -> !(target instanceof GuardIllager)));
+                        target -> !(target instanceof GuardVillager)));
         this.targetSelector.addGoal(3,
-                new NearestAttackableTargetGoal<>(this, AbstractIllager.class,true));
+                new NearestAttackableTargetGoal<>(this, AbstractIllager.class, true));
         this.targetSelector.addGoal(4,
                 new NearestAttackableTargetGoal<>(this, Slime.class, true));
     }
@@ -85,7 +85,7 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
         return this.getGuardData().getType();
     }
 
-    public void  setGuardType(VillagerType type) {
+    public void setGuardType(VillagerType type) {
         this.setGuardData(this.getGuardData().setType(type));
     }
 
@@ -114,8 +114,9 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
         if (entity instanceof Player) return true;
         if (entity instanceof Villager) return true;
         if (entity instanceof IronGolem) return true;
-        if (entity instanceof GuardIllager) return true;
+        if (entity instanceof GuardVillager) return true;
         if (entity instanceof AbstractIllager) return false;
+        if (entity instanceof Monster) return false;
 
 
         return super.isAlliedTo(entity);
@@ -171,11 +172,6 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
     }
 
     @Override
-    protected void pickUpItem(ItemEntity itemEntity) {
-        // Guards do not pick up banners
-    }
-
-    @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnData) {
         spawnData = super.finalizeSpawn(level, difficulty, spawnType, spawnData);
 
@@ -202,6 +198,7 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
 
         this.setGuardData(new VillagerData(type, profession, level));
     }
+
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
         return SoundEvents.VILLAGER_HURT;
@@ -212,4 +209,85 @@ public class GuardIllager extends AbstractIllager implements CrossbowAttackMob {
         return SoundEvents.VILLAGER_DEATH;
     }
 
+    @Override
+    protected void pickUpItem(ItemEntity itemEntity) {
+
+        ItemStack newItem = itemEntity.getItem();
+        //ItemStack current = this.getBodyArmorItem();
+        if (newItem.getItem() instanceof ArmorItem armor) {
+            EquipmentSlot slot = armor.getEquipmentSlot();
+            if (this.canTakeItem(newItem)) {
+                // dye armor
+                if (armor.getMaterial() == ArmorMaterials.LEATHER) {
+                    setLeatherColor(newItem, getBiomeArmorColor());
+                }
+                this.setItemSlot(slot, newItem.copy());
+                itemEntity.discard();
+            }
+        }
+
+    }
+    private void setLeatherColor(ItemStack stack, int color) {
+
+        CompoundTag tag;
+        CompoundTag display;
+
+       // if (stack.has(tag)) {
+         //   tag = stack.getTag();
+       // } else {
+       //     tag = new CompoundTag();
+         //   stack.setTag(tag);
+       // }
+
+        //CompoundTag display;
+       // if (tag.contains("display", 10)) { // 10 = CompoundTag
+         //   display = tag.getCompound("display");
+       // } else {
+        //    display = new CompoundTag();
+         //   tag.put("display", display);
+        //}
+
+        //display.putInt("color", color);
+    }
+
+    private int getBiomeArmorColor() {
+        VillagerType type = this.getGuardType();
+            if (type == DESERT) return DyeColor.GREEN.hashCode(); // cactus
+            if (type == JUNGLE) return  DyeColor.BROWN.hashCode(); // cacao brown
+            if (type == SAVANNA) return  DyeColor.ORANGE.hashCode(); // orange
+            if (type == SNOW) return  DyeColor.LIGHT_BLUE.hashCode(); // light blue
+            if (type == SWAMP) return  DyeColor.PURPLE.hashCode(); // purple
+            if (type == TAIGA) return  DyeColor.BLUE.hashCode(); // blue
+            else return  DyeColor.YELLOW.hashCode(); // yellow
+    }
+
+    @Override
+    public boolean canTakeItem(ItemStack stack) {
+        if (!(stack.getItem() instanceof ArmorItem armor)) {
+            return super.canTakeItem(stack);
+        }
+
+        EquipmentSlot slot = armor.getEquipmentSlot();
+        ItemStack current = this.getItemBySlot(slot);
+
+        if (current.isEmpty()) {
+            return true;
+        }
+
+        if (!(current.getItem() instanceof ArmorItem currentArmor)) {
+            return true;
+        }
+
+        // Compare protection value
+        if (armor.getDefense() > currentArmor.getDefense()) {
+            return true;
+        }
+
+        // If equal defense, compare durability
+        if (armor.getDefense() == currentArmor.getDefense()) {
+            return stack.getDamageValue() < current.getDamageValue();
+        }
+
+        return false;
+    }
 }

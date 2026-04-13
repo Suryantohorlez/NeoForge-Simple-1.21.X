@@ -261,12 +261,23 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WOODEN_BARS.get());
         dropSelf(ModBlocks.CARVED_INDIAN_FRAME.get());
         dropSelf(ModBlocks.PAPER_WALL.get());
+        dropWhenSilkTouch(ModBlocks.WHITE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.RED_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BLUE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.YELLOW_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.YELLOW_RED_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.WHITE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BLUE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.RED_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_RED_STAINED_GLASS_WINDOWS.get());
-        dropWhenSilkTouch(ModBlocks.RED_BLUE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.GREEN_BLUE_STAINED_GLASS_WINDOWS.get());
-        dropWhenSilkTouch(ModBlocks.ROSETTE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS.get());
+
 
         LootItemCondition.Builder riceCondition = checkCropLootTable((ModCropBlock) ModBlocks.MILLENAIRE_RICE_CROP.get(), 1);
         dropCrop(ModBlocks.MILLENAIRE_RICE_CROP.get(), ModItems.MILLENAIRE_RICE.get(), ModItems.MILLENAIRE_RICE.get(),

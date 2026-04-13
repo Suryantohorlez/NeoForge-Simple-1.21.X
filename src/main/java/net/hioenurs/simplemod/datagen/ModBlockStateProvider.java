@@ -223,7 +223,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         //directoryBlockWithItem(ModBlocks.GRAY_TILES, "millenaire");
         //directoryBlockWithItem(ModBlocks.GREEN_TILES, "millenaire");
         //directoryBlockWithItem(ModBlocks.BROWN_TILES, "millenaire");
-
+        directoryBlockWithItem(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS, "millenaire");
+        directoryBlockWithItem(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER, "millenaire");
 
 
         makeCrop((ModCropBlock) ModBlocks.MILLENAIRE_RICE_CROP.get(), "millenaire_rice_crop",

@@ -761,26 +761,73 @@ public class ModBlocks {
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> WHITE_STAINED_GLASS_WINDOWS = registerBlock("white_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+            () -> new StainedGlassBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> WHITE_STAINED_GLASS_PANE_WINDOWS = registerBlock("blue_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> BLUE_STAINED_GLASS_WINDOWS = registerBlock("blue_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> BLUE_STAINED_GLASS_PANE_WINDOWS = registerBlock("white_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> RED_STAINED_GLASS_WINDOWS = registerBlock("red_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.RED, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> RED_STAINED_GLASS_PANE_WINDOWS = registerBlock("red_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.RED, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
 
     public static final DeferredBlock<StainedGlassBlock> YELLOW_STAINED_GLASS_WINDOWS = registerBlock("yellow_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+            () -> new StainedGlassBlock(DyeColor.YELLOW, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> YELLOW_STAINED_GLASS_PANE_WINDOWS = registerBlock("yellow_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.YELLOW, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> YELLOW_RED_STAINED_GLASS_WINDOWS = registerBlock("yellow_red_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+            () -> new StainedGlassBlock(DyeColor.ORANGE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> YELLOW_RED_STAINED_GLASS_PANE_WINDOWS = registerBlock("yellow_red_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.ORANGE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
 
-    public static final DeferredBlock<StainedGlassBlock> RED_BLUE_STAINED_GLASS_WINDOWS = registerBlock("red_blue_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS = registerBlock("red_blue_square_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS = registerBlock("red_blue_square_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
 
     public static final DeferredBlock<StainedGlassBlock> GREEN_BLUE_STAINED_GLASS_WINDOWS = registerBlock("green_blue_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+            () -> new StainedGlassBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS = registerBlock("rosetta_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
-    public static final DeferredBlock<StainedGlassBlock> ROSETTE_STAINED_GLASS_WINDOWS = registerBlock("rosette_stained_glass_windows",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassPaneBlock> ROSETTA_STAINED_GLASS_PANE_WINDOWS = registerBlock("rosetta_stained_glass_pane_windows",
+            () -> new PaintedStainedGlassPaneBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_CENTER = registerBlock("rosetta_stained_glass_windows_center",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_LEFT_BOTTOM_CORNER = registerBlock("rosetta_stained_glass_windows_left_bottom_corner",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_LEFT_TOP_CORNER = registerBlock("rosetta_stained_glass_windows_left_top_corner",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_TOP_CORNER = registerBlock("rosetta_stained_glass_windows_right_top_corner",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_BOTTOM_CORNER = registerBlock("rosetta_stained_glass_windows_right_bottom_corner",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_BOTTOM = registerBlock("rosetta_stained_glass_windows_bottom",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_LEFT= registerBlock("rosetta_stained_glass_windows_left",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_TOP = registerBlock("rosetta_stained_glass_windows_top",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_RIGHT = registerBlock("rosetta_stained_glass_windows_right",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> PAPER_WALL = registerBlock("paper_wall",
             () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));

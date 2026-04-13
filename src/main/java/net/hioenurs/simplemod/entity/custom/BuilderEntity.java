@@ -3,7 +3,9 @@ package net.hioenurs.simplemod.entity.custom;
 import net.hioenurs.simplemod.entity.ai.BuilderGoal;
 import net.hioenurs.simplemod.util.NbtStructureReader;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -14,6 +16,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
@@ -38,7 +41,10 @@ public class BuilderEntity extends PathfinderMob {
         super.registerGoals();
        // this.goalSelector.addGoal(0, new FloatGoal(this));
        // this.goalSelector.addGoal(2, new SleepGoal(this));
-        this.goalSelector.addGoal(1, new BuilderGoal(this));
+        ResourceLocation id;
+        id = ResourceLocation.fromNamespaceAndPath("minecraft","desert_pyramid");
+        ResourceKey resourceKey = ResourceKey.create(Registries.STRUCTURE, id);
+        this.goalSelector.addGoal(1, new BuilderGoal(this,resourceKey));
     }
 
     public static AttributeSupplier.Builder createAttributes() {

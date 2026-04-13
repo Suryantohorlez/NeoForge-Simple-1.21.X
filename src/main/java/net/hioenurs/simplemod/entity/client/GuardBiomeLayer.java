@@ -2,18 +2,17 @@ package net.hioenurs.simplemod.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.hioenurs.simplemod.entity.custom.GuardIllager;
+import net.hioenurs.simplemod.entity.villagers.guards.GuardVillager;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerType;
 
-public class GuardBiomeLayer extends RenderLayer<GuardIllager, GuardIllagerModel<GuardIllager>> {
+public class GuardBiomeLayer extends RenderLayer<GuardVillager, GuardIllagerModel<GuardVillager>> {
 
-    public GuardBiomeLayer(RenderLayerParent<GuardIllager, GuardIllagerModel<GuardIllager>> parent) {
+    public GuardBiomeLayer(RenderLayerParent<GuardVillager, GuardIllagerModel<GuardVillager>> parent) {
         super(parent);
     }
 
@@ -22,7 +21,7 @@ public class GuardBiomeLayer extends RenderLayer<GuardIllager, GuardIllagerModel
             PoseStack poseStack,
             MultiBufferSource buffer,
             int packedLight,
-            GuardIllager guard,
+            GuardVillager guard,
             float limbSwing,
             float limbSwingAmount,
             float partialTicks,
@@ -37,11 +36,10 @@ public class GuardBiomeLayer extends RenderLayer<GuardIllager, GuardIllagerModel
         VertexConsumer consumer =
                 buffer.getBuffer(RenderType.entityCutoutNoCull(clothingTexture));
 
-        GuardIllagerModel<GuardIllager> model = this.getParentModel();
+        GuardIllagerModel<GuardVillager> model = this.getParentModel();
 
         model.getHead().render(poseStack, consumer, packedLight, GuardRenderer.getOverlayCoords(guard, 0));
         model.root().render(poseStack, consumer, packedLight, GuardRenderer.getOverlayCoords(guard, 0));
-        model.getHat().render(poseStack, consumer, packedLight, GuardRenderer.getOverlayCoords(guard, 1));
 
         //model.getHat().render(poseStack, consumer, packedLight, GuardRenderer.getOverlayCoords(guard, 1));
     }

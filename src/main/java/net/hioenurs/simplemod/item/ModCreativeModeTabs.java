@@ -288,6 +288,29 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.CARVED_RED_SANDSTONE);
                         output.accept(ModBlocks.CARVED_OCHRE_SANDSTONE);
 
+                        output.accept(ModBlocks.BLUE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.BLUE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.RED_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.RED_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.WHITE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.WHITE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.YELLOW_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.YELLOW_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.YELLOW_RED_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_BOTTOM_CORNER);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_TOP_CORNER);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_BOTTOM_CORNER);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_TOP_CORNER);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_BOTTOM);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_TOP);
+                        output.accept(ModBlocks.YELLOW_RED_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS);
+
 
 
                     })
