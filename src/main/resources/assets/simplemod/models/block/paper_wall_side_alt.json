@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side_alt",
+  "textures": {
+    "edge": "simplemod:block/millenaire/paper_wall",
+    "pane": "simplemod:block/millenaire/paper_wall"
+  }
+}

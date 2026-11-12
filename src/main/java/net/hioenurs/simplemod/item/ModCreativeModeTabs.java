@@ -7,6 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -52,6 +53,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ZINC_INGOT);
                         output.accept(ModItems.ZINC_NUGGET);
                         output.accept(ModItems.RAW_ZINC);
+                        output.accept(ModBlocks.CHIMNEY_BLOCK);
                     })
                     .build());
 
@@ -163,16 +165,29 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MILLENAIRE_RICE);
                         output.accept(ModItems.TURMERIC);
 
+                        output.accept(ModItems.BRICK_MOULD);
+
 
 
 
 
                         output.accept(ModBlocks.MUDBRICK);
                         output.accept(ModBlocks.MUDBRICK_STAIRS);
+                        output.accept(ModBlocks.MUDBRICK_SLAB);
+                        output.accept(ModBlocks.MUDBRICK_WALL);
+
                         output.accept(ModBlocks.ALCHEMIST_EXPLOSIVE);
+
                         output.accept(ModBlocks.PLAIN_TIMBER_FRAME);
+                        output.accept(ModBlocks.TIMBER_FRAME_STAIRS);
+                        output.accept(ModBlocks.TIMBER_FRAME_SLAB);
+
                         output.accept(ModBlocks.CROSS_TIMBER_FRAME);
+
                         output.accept(ModBlocks.THATCH);
+                        output.accept(ModBlocks.THATCH_STAIRS);
+                        output.accept(ModBlocks.THATCH_SLAB);
+
                         output.accept(ModBlocks.GOLD_ORNAMENT);
                         output.accept(ModBlocks.BYZANTINE_FRESCO);
                         output.accept(ModBlocks.BYZANTINE_MOSAIC);
@@ -182,6 +197,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.SILVER_PAINTED_BRICK);
                         output.accept(ModBlocks.RED_PAINTED_BRICK);
                         output.accept(ModBlocks.WET_MUDBRICK);
+                        output.accept(ModBlocks.DRYING_MUDBRICK);
+                        output.accept(ModBlocks.DRIED_MUDBRICK);
+                        output.accept(ModBlocks.WAXED_WET_MUDBRICK);
+                        output.accept(ModBlocks.WAXED_DRYING_MUDBRICK);
+                        output.accept(ModBlocks.WAXED_DRIED_MUDBRICK);
+                        output.accept(ModBlocks.WAXED_MUDBRICK);
                         output.accept(ModBlocks.WHITE_PAINTED_BRICK);
                         output.accept(ModBlocks.YELLOW_PAINTED_BRICK);
                         output.accept(ModBlocks.CYAN_PAINTED_BRICK);
@@ -271,6 +292,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.ORNAMENTED_MUDBRICK);
                         output.accept(ModBlocks.ICE_BRICK);
                         output.accept(ModBlocks.SNOW_BRICK);
+                        output.accept(ModBlocks.SNOW_WALL);
 
                         output.accept(ModBlocks.SOD_ACACIA_PLANKS);
                         output.accept(ModBlocks.SOD_BAMBOO_PLANKS);
@@ -284,12 +306,84 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.SOD_SPRUCE_PLANKS);
                         output.accept(ModBlocks.SOD_WARPED_PLANKS);
 
+                        output.accept(ModBlocks.GRAY_TILES);
+                        output.accept(ModBlocks.GRAY_TILES_SLAB);
+                        output.accept(ModBlocks.GRAY_TILES_STAIRS);
+                        output.accept(ModBlocks.GRAY_TILES_WALL);
+                        output.accept(ModBlocks.GREEN_TILES);
+                        output.accept(ModBlocks.GREEN_TILES_SLAB);
+                        output.accept(ModBlocks.GREEN_TILES_STAIRS);
+                        output.accept(ModBlocks.GREEN_TILES_WALL);
+                        output.accept(ModBlocks.BROWN_TILES);
+                        output.accept(ModBlocks.BROWN_TILES_SLAB);
+                        output.accept(ModBlocks.BROWN_TILES_STAIRS);
+                        output.accept(ModBlocks.BROWN_TILES_WALL);
+
                         output.accept(ModBlocks.CARVED_SANDSTONE);
+                        output.accept(ModBlocks.CARVED_SANDSTONE_STAIRS);
+                        output.accept(ModBlocks.CARVED_SANDSTONE_SLAB);
+                        output.accept(ModBlocks.CARVED_SANDSTONE_WALL);
                         output.accept(ModBlocks.CARVED_RED_SANDSTONE);
+                        output.accept(ModBlocks.CARVED_RED_SANDSTONE_STAIRS);
+                        output.accept(ModBlocks.CARVED_RED_SANDSTONE_SLAB);
+                        output.accept(ModBlocks.CARVED_RED_SANDSTONE_WALL);
                         output.accept(ModBlocks.CARVED_OCHRE_SANDSTONE);
+                        output.accept(ModBlocks.CARVED_OCHRE_SANDSTONE_STAIRS);
+                        output.accept(ModBlocks.CARVED_OCHRE_SANDSTONE_SLAB);
+                        output.accept(ModBlocks.CARVED_OCHRE_SANDSTONE_WALL);
+
+                        output.accept(ModBlocks.DIRT_PATH_BRICK);
+                        output.accept(ModBlocks.DIRT_PATH_GRAVEL);
+                        output.accept(ModBlocks.DIRT_PATH_GRAVEL_STONE);
+                        output.accept(ModBlocks.DIRT_PATH_MILL_DIRT);
+                        output.accept(ModBlocks.DIRT_PATH_SNOW);
+                        output.accept(ModBlocks.DIRT_PATH_SANDSTONE);
+                        output.accept(ModBlocks.DIRT_PATH_STONE);
+
+                        output.accept(ModBlocks.DIRT_PATH_BRICK_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_GRAVEL_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_GRAVEL_STONE_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_MILL_DIRT_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_SNOW_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_SANDSTONE_SLAB);
+                        output.accept(ModBlocks.DIRT_PATH_STONE_SLAB);
+
+                        output.accept(ModBlocks.BYZANTINE_TILES);
+                        output.accept(ModBlocks.BYZANTINE_STONE_TILES);
+                        output.accept(ModBlocks.BYZANTINE_SANDSTONE_TILES);
+                        output.accept(ModBlocks.BYZANTINE_STONE_TILES_ORNAMENT);
+                        output.accept(ModBlocks.BYZANTINE_SANDSTONE_TILES_ORNAMENT);
+                        output.accept(ModBlocks.BYZANTINE_TILES_STAIRS);
+                        output.accept(ModBlocks.BYZANTINE_TILES_SLAB);
 
                         output.accept(ModBlocks.BLUE_STAINED_GLASS_WINDOWS);
                         output.accept(ModBlocks.BLUE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.BLACK_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.BLACK_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.BROWN_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.BROWN_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.CYAN_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.CYAN_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.GRAY_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.GRAY_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.GREEN_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.GREEN_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.LIGHT_BLUE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.LIGHT_BLUE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.LIGHT_GRAY_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.LIGHT_GRAY_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.LIME_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.LIME_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.MAGENTA_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.MAGENTA_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.ORANGE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.ORANGE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.PINK_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.PINK_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.PURPLE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.PURPLE_STAINED_GLASS_PANE_WINDOWS);
+                        output.accept(ModBlocks.GREEN_BLUE_SQUARE_STAINED_GLASS_WINDOWS);
+                        output.accept(ModBlocks.GREEN_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS);
                         output.accept(ModBlocks.RED_STAINED_GLASS_WINDOWS);
                         output.accept(ModBlocks.RED_STAINED_GLASS_PANE_WINDOWS);
                         output.accept(ModBlocks.WHITE_STAINED_GLASS_WINDOWS);
@@ -306,11 +400,49 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT);
                         output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_BOTTOM);
                         output.accept(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_TOP);
+                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS);
                         output.accept(ModBlocks.YELLOW_RED_STAINED_GLASS_PANE_WINDOWS);
                         output.accept(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS);
                         output.accept(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS);
-                        output.accept(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS);
 
+                        output.accept(ModBlocks.WOODEN_BARS);
+                        output.accept(ModBlocks.DARK_WOODEN_BARS);
+                        output.accept(ModBlocks.CARVED_INDIAN_WINDOW);
+                        //output.accept(ModBlocks.CARVED_INDIAN_FRAME);
+                        output.accept(ModBlocks.PAPER_WALL);
+
+                        output.accept(ModItems.THATCH_BED_ITEM);
+                        output.accept(ModItems.CHARPOY_BED_ITEM);
+
+                        output.accept(ModBlocks.INUIT_CARVING);
+                        output.accept(ModBlocks.INUIT_FIRE_PIT);
+                        output.accept(ModBlocks.SHOUT);
+                       // output.accept(ModBlocks.PANEL);
+                    })
+                    .build());
+
+    public static final Supplier<CreativeModeTab> MILLENAIRE_BUILDING_TAB = CREATIVE_MODE_TAB.register("millenaire_building_tab",
+            () -> CreativeModeTab.builder()
+                    .withTabsBefore(ResourceLocation.fromNamespaceAndPath(SimpleMod.MODID, "millenaire_tab"))
+                    .icon(() -> new ItemStack(ModItems.DENIER_OR.get()))
+                    .title(Component.translatable("creativetab.simplemod.millenaire_building"))
+                    .displayItems((itemDisplayParameters, output) -> {
+                        output.accept(ModBlocks.MOCK_PANEL);
+                        output.accept(ModBlocks.MOCK_BLOCK_MAIN_CHEST);
+                        output.accept(ModBlocks.MOCK_LOCKED_CHEST);
+                        output.accept(Blocks.RED_BANNER);
+                        output.accept(Blocks.BLACK_BANNER);
+                        output.accept(ModBlocks.MOCK_PATH_POS);
+                        output.accept(ModBlocks.MOCK_CRAFT_POS);
+                        output.accept(ModBlocks.MOCK_DEFEND_POS);
+                        output.accept(ModBlocks.MOCK_DRY_POS);
+                        output.accept(ModBlocks.MOCK_FISH_POS);
+                        output.accept(ModBlocks.MOCK_HEAL_POS);
+                        output.accept(ModBlocks.MOCK_LEISURE_POS);
+                        output.accept(ModBlocks.MOCK_SHELTER_POS);
+                        output.accept(ModBlocks.MOCK_SLEEP_POS);
+                        output.accept(ModBlocks.MOCK_STALL_POS);
+                        output.accept(ModBlocks.MOCK_TRADE_POS);
 
 
                     })
@@ -318,7 +450,7 @@ public class ModCreativeModeTabs {
 
     public static final Supplier<CreativeModeTab> DECO_BLOCKS_TAB = CREATIVE_MODE_TAB.register("deco_blocks_tab",
             () -> CreativeModeTab.builder()
-                    .withTabsBefore(ResourceLocation.fromNamespaceAndPath(SimpleMod.MODID, "millenaire_tab"))
+                    .withTabsBefore(ResourceLocation.fromNamespaceAndPath(SimpleMod.MODID, "millenaire_building_tab"))
                     .icon(() -> new ItemStack(ModBlocks.BISMUTH_BLOCK.get()))
                     .title(Component.translatable("creativetab.simplemod.deco_blocks"))
                     .displayItems((itemDisplayParameters, output) -> {
@@ -347,6 +479,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.YELLOW_MALUS_SAPLING);
                         output.accept(ModBlocks.HALF_MALUS_SAPLING);
                         output.accept(ModBlocks.CIDER_MALUS_SAPLING);
+
+                        output.accept(ModItems.BEAVER_SPAWN_EGG);
 
                     })
                     .build());

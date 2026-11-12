@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "simplemod:block/millenaire/cyan_stained_glass_windows"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:block/template_glass_pane_noside",
   "textures": {
-    "pane": "simplemod:block/millenaire/rosetta_stained_glass_windows_side"
+    "pane": "simplemod:block/millenaire/rosetta_stained_glass_windows_left",
+    "edge": "minecraft:block/white_stained_glass_pane_top"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "simplemod:block/millenaire/gray_tiles_90p",
+    "side": "simplemod:block/millenaire/gray_tiles_90p",
+    "top": "simplemod:block/millenaire/gray_tiles_90p"
+  }
+}

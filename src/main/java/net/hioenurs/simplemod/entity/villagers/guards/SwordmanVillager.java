@@ -29,11 +29,11 @@ public class SwordmanVillager extends GuardVillager {
     }
 
     @Override
-    public AbstractIllager.IllagerArmPose getArmPose() {
+    public Pose getArmPose() {
         if (this.isAggressive()) {
-            return IllagerArmPose.ATTACKING;
+            return Pose.ATTACKING;
         }
-        return IllagerArmPose.NEUTRAL;
+        return Pose.NEUTRAL;
     }
 
     @Override

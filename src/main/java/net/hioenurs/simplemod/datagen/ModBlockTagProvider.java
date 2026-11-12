@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -46,11 +47,32 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.WATER);
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.BISMUTH_BLOCK.get())
-                .add(ModBlocks.MUDBRICK.get());
+                .add(ModBlocks.MUDBRICK.get())
+                .add(ModBlocks.MUDBRICK_SLAB.get())
+                .add(ModBlocks.MUDBRICK_STAIRS.get())
+                .add(ModBlocks.MUDBRICK_WALL.get())
+                .add(ModBlocks.WET_MUDBRICK.get())
+                .add(ModBlocks.DRIED_MUDBRICK.get())
+                .add(ModBlocks.DRYING_MUDBRICK.get())
+                .add(ModBlocks.WAXED_WET_MUDBRICK.get())
+                .add(ModBlocks.WAXED_DRIED_MUDBRICK.get())
+                .add(ModBlocks.WAXED_DRYING_MUDBRICK.get())
+                .add(ModBlocks.WAXED_MUDBRICK.get())
+                .add(ModBlocks.CARVED_OCHRE_SANDSTONE_WALL.get())
+                .add(ModBlocks.CARVED_OCHRE_SANDSTONE.get())
+                .add(ModBlocks.CARVED_OCHRE_SANDSTONE_STAIRS.get())
+                .add(ModBlocks.CARVED_OCHRE_SANDSTONE_SLAB.get())
+                .add(ModBlocks.CARVED_RED_SANDSTONE.get())
+                .add(ModBlocks.CARVED_RED_SANDSTONE_SLAB.get())
+                .add(ModBlocks.CARVED_RED_SANDSTONE_STAIRS.get())
+                .add(ModBlocks.CARVED_RED_SANDSTONE_WALL.get())
+                .add(ModBlocks.CARVED_SANDSTONE.get())
+                .add(ModBlocks.CARVED_SANDSTONE_SLAB.get())
+                .add(ModBlocks.CARVED_SANDSTONE_STAIRS.get())
+                .add(ModBlocks.CARVED_SANDSTONE_WALL.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(ModBlocks.MUDBRICK.get());
+                .add(ModBlocks.BISMUTH_BLOCK.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(ModBlocks.BISMUTH_BLOCK.get());
@@ -77,7 +99,18 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.RED_PAINTED_WALL.get())
                 .add(ModBlocks.SILVER_PAINTED_WALL.get())
                 .add(ModBlocks.WHITE_PAINTED_WALL.get())
-                .add(ModBlocks.YELLOW_PAINTED_WALL.get());
+                .add(ModBlocks.YELLOW_PAINTED_WALL.get())
+                .add(ModBlocks.CARVED_SANDSTONE_WALL.get())
+                .add(ModBlocks.CARVED_RED_SANDSTONE_WALL.get())
+                .add(ModBlocks.CARVED_OCHRE_SANDSTONE_WALL.get())
+                .add(ModBlocks.SNOW_WALL.get())
+                .add(ModBlocks.GRAY_TILES_WALL.get())
+                .add(ModBlocks.GREEN_TILES_WALL.get())
+                .add(ModBlocks.BROWN_TILES_WALL.get());
+
+        tag(BlockTags.BEDS)
+                .add(ModBlocks.CHARPOY_BED.get())
+                .add(ModBlocks.THATCH_BED.get());
 
         tag(ModTags.Blocks.NEEDS_NORMAN_TOOL)
                 .addTag(BlockTags.NEEDS_IRON_TOOL);

@@ -1,0 +1,23 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "layer0": "simplemod:block/millenaire/black_stained_glass_windows",
+    "layer1": "simplemod:block/millenaire/black_stained_glass_windows_bottom",
+    "layer2": "simplemod:block/millenaire/black_stained_glass_windows_top",
+    "particle": "simplemod:block/millenaire/black_stained_glass_windows"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer0" },
+        "east":  { "texture": "#layer0" },
+        "south": { "texture": "#layer0" },
+        "west":  { "texture": "#layer0" },
+        "up":    { "texture": "#layer2" },
+        "down":  { "texture": "#layer1" }
+      }
+    }
+  ]
+}

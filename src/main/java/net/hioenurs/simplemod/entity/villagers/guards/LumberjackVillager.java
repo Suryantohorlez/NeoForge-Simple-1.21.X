@@ -17,6 +17,8 @@ public class LumberjackVillager extends SwordmanVillager {
     /*
         TODO implement buying and selling of wood and bushes depending on Biome type
         TODO wood cutting goal
+        TODO charcoal selling
+        TODO structure idea, lumberjack camp
      */
 
     @Override

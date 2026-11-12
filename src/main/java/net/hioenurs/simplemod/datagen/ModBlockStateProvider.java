@@ -65,17 +65,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
        // registerFruitLeaves(ModBlocks.MALUS_LEAVES.get(), "malus_leaves", 3, List.of("red"), "malus/malus_leaves/", List.of("malus_leaves", "flowering_malus_leaves", "red_apple_malus_leaves"));
 
         //millenaire
-        directoryBlockWithItem(ModBlocks.MUDBRICK, "millenaire");
         stairsBlock(ModBlocks.MUDBRICK_STAIRS.get(), directoryBlockTexture(ModBlocks.MUDBRICK.get(), "millenaire"));
         blockItem(ModBlocks.MUDBRICK_STAIRS);
+        slabBlock(ModBlocks.MUDBRICK_SLAB.get(), blockTexture(ModBlocks.MUDBRICK.get()),
+                directoryBlockTexture(ModBlocks.MUDBRICK.get(), "millenaire"));
+        blockItem(ModBlocks.MUDBRICK_SLAB);
+        wallBlock(ModBlocks.MUDBRICK_WALL.get(), directoryBlockTexture(ModBlocks.MUDBRICK.get(), "millenaire"));
         directoryBlockWithItem(ModBlocks.ALCHEMIST_EXPLOSIVE, "millenaire");
         directoryBlockWithItem(ModBlocks.PLAIN_TIMBER_FRAME, "millenaire");
         stairsBlock(ModBlocks.TIMBER_FRAME_STAIRS.get(), directoryBlockTexture(ModBlocks.PLAIN_TIMBER_FRAME.get(),  "millenaire"));
         blockItem(ModBlocks.TIMBER_FRAME_STAIRS);
+        slabBlock(ModBlocks.TIMBER_FRAME_SLAB.get(), blockTexture(ModBlocks.PLAIN_TIMBER_FRAME.get()),
+                directoryBlockTexture(ModBlocks.PLAIN_TIMBER_FRAME.get(), "millenaire"));
+        blockItem(ModBlocks.TIMBER_FRAME_SLAB);
         directoryBlockWithItem(ModBlocks.CROSS_TIMBER_FRAME, "millenaire");
-        directoryBlockWithItem(ModBlocks.THATCH, "millenaire");
-        stairsBlock(ModBlocks.THATCH_STAIRS.get(), directoryBlockTexture(ModBlocks.THATCH.get(), "millenaire"));
-        blockItem(ModBlocks.THATCH_STAIRS);
         directoryBlockWithItem(ModBlocks.GOLD_ORNAMENT, "millenaire");
         directoryBlockWithItem(ModBlocks.BYZANTINE_MOSAIC, "millenaire");
         directoryBlockWithItem(ModBlocks.BYZANTINE_FRESCO, "millenaire");
@@ -98,7 +101,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 directoryBlockTexture(ModBlocks.RED_PAINTED_BRICK.get(), "millenaire"));
         blockItem(ModBlocks.RED_PAINTED_SLAB);
         wallBlock(ModBlocks.RED_PAINTED_WALL.get(), directoryBlockTexture(ModBlocks.RED_PAINTED_BRICK.get(), "millenaire"));
-        directoryBlockWithItem(ModBlocks.WET_MUDBRICK, "millenaire");
         directoryBlockWithItem(ModBlocks.WHITE_PAINTED_BRICK, "millenaire");
         stairsBlock(ModBlocks.WHITE_PAINTED_STAIRS.get(),  directoryBlockTexture(ModBlocks.WHITE_PAINTED_BRICK.get(),  "millenaire"));
         blockItem(ModBlocks.WHITE_PAINTED_STAIRS);
@@ -215,8 +217,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directoryBlockWithItem(ModBlocks.DECORATED_MUDBRICK, "millenaire");
         directoryBlockWithItem(ModBlocks.ORNAMENTED_MUDBRICK, "millenaire");
         //directoryBlockWithItem(ModBlocks.CARVED_SANDSTONE, "millenaire");
+        //stairsBlock(ModBlocks.CARVED_SANDSTONE_STAIRS.get(), directoryBlockTexture(ModBlocks.CARVED_SANDSTONE.get(),  "millenaire"));
+        //blockItem(ModBlocks.CARVED_SANDSTONE_STAIRS);
         //directoryBlockWithItem(ModBlocks.CARVED_RED_SANDSTONE, "millenaire");
+        //stairsBlock(ModBlocks.CARVED_RED_SANDSTONE_STAIRS.get(), directoryBlockTexture(ModBlocks.CARVED_RED_SANDSTONE.get(),  "millenaire"));
+        //blockItem(ModBlocks.CARVED_RED_SANDSTONE_STAIRS);
         //directoryBlockWithItem(ModBlocks.CARVED_OCHRE_SANDSTONE, "millenaire");
+        //stairsBlock(ModBlocks.CARVED_OCHRE_SANDSTONE_STAIRS.get(), directoryBlockTexture(ModBlocks.CARVED_OCHRE_SANDSTONE.get(),  "millenaire"));
+        //blockItem(ModBlocks.CARVED_OCHRE_SANDSTONE_STAIRS);
         //directoryBlockWithItem(ModBlocks.BYZANTINE_TILES, "millenaire");
         directoryBlockWithItem(ModBlocks.ICE_BRICK, "millenaire");
         directoryBlockWithItem(ModBlocks.SNOW_BRICK, "millenaire");
@@ -225,7 +233,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         //directoryBlockWithItem(ModBlocks.BROWN_TILES, "millenaire");
         directoryBlockWithItem(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS, "millenaire");
         directoryBlockWithItem(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER, "millenaire");
-
+        directoryBlockWithItem(ModBlocks.GREEN_BLUE_SQUARE_STAINED_GLASS_WINDOWS, "millenaire");
 
         makeCrop((ModCropBlock) ModBlocks.MILLENAIRE_RICE_CROP.get(), "millenaire_rice_crop",
                 "millenaire/millenaire_rice_crop");

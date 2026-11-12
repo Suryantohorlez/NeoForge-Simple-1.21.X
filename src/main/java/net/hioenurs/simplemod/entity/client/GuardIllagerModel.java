@@ -59,6 +59,7 @@ public class GuardIllagerModel <T extends GuardVillager> extends HierarchicalMod
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
         this.head.xRot = headPitch * ((float)Math.PI / 180F);
+
         if (this.riding) {
             this.rightArm.xRot = (-(float)Math.PI / 5F);
             this.rightArm.yRot = 0.0F;
@@ -87,35 +88,20 @@ public class GuardIllagerModel <T extends GuardVillager> extends HierarchicalMod
             this.leftLeg.zRot = 0.0F;
         }
 
-        GuardVillager.IllagerArmPose abstractillager$illagerarmpose = entity.getArmPose();
-        if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.ATTACKING) {
+        // Use the Pose enum from your GuardVillager class
+        GuardVillager.Pose currentPose = entity.getArmPose();
+
+        if (currentPose == GuardVillager.Pose.ATTACKING) {
             if (entity.getMainHandItem().isEmpty()) {
                 AnimationUtils.animateZombieArms(this.leftArm, this.rightArm, true, this.attackTime, ageInTicks);
             } else {
                 AnimationUtils.swingWeaponDown(this.rightArm, this.leftArm, entity, this.attackTime, ageInTicks);
             }
-        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.SPELLCASTING) {
-            this.rightArm.z = 0.0F;
-            this.rightArm.x = -5.0F;
-            this.leftArm.z = 0.0F;
-            this.leftArm.x = 5.0F;
-            this.rightArm.xRot = Mth.cos(ageInTicks * 0.6662F) * 0.25F;
-            this.leftArm.xRot = Mth.cos(ageInTicks * 0.6662F) * 0.25F;
-            this.rightArm.zRot = 2.3561945F;
-            this.leftArm.zRot = -2.3561945F;
-            this.rightArm.yRot = 0.0F;
-            this.leftArm.yRot = 0.0F;
-        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.BOW_AND_ARROW) {
-            this.rightArm.yRot = -0.1F + this.head.yRot;
-            this.rightArm.xRot = (-(float)Math.PI / 2F) + this.head.xRot;
-            this.leftArm.xRot = -0.9424779F + this.head.xRot;
-            this.leftArm.yRot = this.head.yRot - 0.4F;
-            this.leftArm.zRot = ((float)Math.PI / 2F);
-        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSBOW_HOLD) {
+        } else if (currentPose == GuardVillager.Pose.CROSSBOW_HOLD) {
             AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, true);
-        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSBOW_CHARGE) {
+        } else if (currentPose == GuardVillager.Pose.CROSSBOW_CHARGE) {
             AnimationUtils.animateCrossbowCharge(this.rightArm, this.leftArm, entity, true);
-        } else if (abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CELEBRATING) {
+        } else if (currentPose == GuardVillager.Pose.CELEBRATING) {
             this.rightArm.z = 0.0F;
             this.rightArm.x = -5.0F;
             this.rightArm.xRot = Mth.cos(ageInTicks * 0.6662F) * 0.05F;
@@ -128,10 +114,12 @@ public class GuardIllagerModel <T extends GuardVillager> extends HierarchicalMod
             this.leftArm.yRot = 0.0F;
         }
 
-        boolean flag = abstractillager$illagerarmpose == GuardVillager.IllagerArmPose.CROSSED;
-        this.arms.visible = flag;
-        this.leftArm.visible = !flag;
-        this.rightArm.visible = !flag;
+        // Logic to hide/show arms
+        // If the pose is STANDING (CROSSED), show the "arms" part and hide the individual arm parts
+        boolean isCrossed = (currentPose == GuardVillager.Pose.CROSSED);
+        this.arms.visible = isCrossed;
+        this.leftArm.visible = !isCrossed;
+        this.rightArm.visible = !isCrossed;
     }
 
     private ModelPart getArm(HumanoidArm arm) {

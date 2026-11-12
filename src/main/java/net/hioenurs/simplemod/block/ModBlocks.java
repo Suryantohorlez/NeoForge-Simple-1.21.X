@@ -2,6 +2,8 @@ package net.hioenurs.simplemod.block;
 
 import net.hioenurs.simplemod.SimpleMod;
 import net.hioenurs.simplemod.block.custom.*;
+import net.hioenurs.simplemod.block.custom.MudBlock;
+import net.hioenurs.simplemod.block.mockblocks.*;
 import net.hioenurs.simplemod.item.ModItems;
 import net.hioenurs.simplemod.worldgen.tree.ModTreeGrowers;
 import net.minecraft.world.item.BlockItem;
@@ -24,6 +26,9 @@ import java.util.function.Supplier;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(SimpleMod.MODID);
+
+    public static final DeferredBlock<ChimneyBlock> CHIMNEY_BLOCK = registerBlock("chimney_block",
+            () -> new ChimneyBlock(BlockBehaviour.Properties.of().destroyTime(2.0f).sound(SoundType.STONE), 1));
 
     //bismuth
     public static final DeferredBlock<Block> BISMUTH_BLOCK = registerBlock("bismuth_block",
@@ -125,6 +130,137 @@ public class ModBlocks {
             () -> new SaplingBlock(ModTreeGrowers.CIDER_MALUS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
 
     //millenaire
+    //mock blocks
+    public static final DeferredBlock<Block> MOCK_PANEL = registerBlock("mock_panel",
+            () -> new MockPanel(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_BLOCK_MAIN_CHEST = registerBlock("mock_block_main_chest",
+            () -> new MockBlockMainChest());
+
+    public static final DeferredBlock<Block> MOCK_LOCKED_CHEST = registerBlock("mock_locked_chest",
+            () -> new MockLockedChest(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_PATH_POS = registerBlock("mock_path_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.PATH_START_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_SLEEP_POS = registerBlock("mock_sleep_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.SLEEPING_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_TRADE_POS = registerBlock("mock_trade_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.SELLING_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_DEFEND_POS = registerBlock("mock_defend_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.DEFENDING_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_CRAFT_POS = registerBlock("mock_craft_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.CRAFTING_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_SHELTER_POS = registerBlock("mock_shelter_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.SHELTER_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_LEISURE_POS = registerBlock("mock_leisure_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.LEISURE_POS, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_STALL_POS = registerBlock("mock_stall_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.STALL, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_DRY_POS = registerBlock("mock_dry_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.BRICK_SPOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_HEAL_POS = registerBlock("mock_heal_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.HEALING_SPOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<Block> MOCK_FISH_POS = registerBlock("mock_fish_pos",
+            () -> new MockPosMarker(MockPosMarker.Type.FISHING_SPOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+
+    // Recreates the Thatch Bed (4 pixels high)
+    public static final DeferredBlock<Block> THATCH_BED = BLOCKS.register("thatch_bed",
+            () -> new BlockMillBed(4, BlockBehaviour.Properties.of()
+                    .destroyTime(1.0F)
+                    .noOcclusion()
+            ));
+
+    // Recreates the Charpoy Bed (Also 4 pixels high, but leaves room if you want to experiment with 3 or 5 later!)
+    public static final DeferredBlock<Block> CHARPOY_BED = BLOCKS.register("charpoy_bed",
+            () -> new BlockMillBed(4, BlockBehaviour.Properties.of()
+                    .destroyTime(1.0F)
+                    .noOcclusion()
+            ));
+
+    public static final DeferredBlock<Block> PANEL = registerBlock("panel",
+            () -> new PanelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_BRICK = registerBlock("dirt_path_brick",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_GRAVEL = registerBlock("dirt_path_gravel",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_GRAVEL_STONE = registerBlock("dirt_path_gravel_stone",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_MILL_DIRT = registerBlock("dirt_path_mill_dirt",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_SANDSTONE = registerBlock("dirt_path_sandstone",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_SNOW = registerBlock("dirt_path_snow",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<DirtPathBlock> DIRT_PATH_STONE = registerBlock("dirt_path_stone",
+            () -> new ModPathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_BRICK_SLAB = registerBlock("dirt_path_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_GRAVEL_SLAB = registerBlock("dirt_path_gravel_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_GRAVEL_STONE_SLAB = registerBlock("dirt_path_gravel_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_MILL_DIRT_SLAB = registerBlock("dirt_path_mill_dirt_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_SANDSTONE_SLAB =registerBlock("dirt_path_sandstone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_SNOW_SLAB = registerBlock("dirt_path_snow_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> DIRT_PATH_STONE_SLAB = registerBlock("dirt_path_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH)
+                    .strength(4f).requiresCorrectToolForDrops()));
+
     public static final DeferredBlock<Block> PLAIN_TIMBER_FRAME = registerBlock("plain_timber_frame",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
@@ -149,32 +285,6 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<SlabBlock> THATCH_SLAB = registerBlock("thatch_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<Block> MUDBRICK = registerBlock("mudbrick",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> SMOOTH_MUDBRICK = registerBlock("smooth_mudbrick",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> DECORATED_MUDBRICK = registerBlock("decorated_mudbrick",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> ORNAMENTED_MUDBRICK = registerBlock("ornamented_mudbrick",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<WallBlock> MUDBRICK_WALL = registerBlock("mudbrick_wall",
-            () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<StairBlock> MUDBRICK_STAIRS = registerBlock("mudbrick_stairs",
-            () -> new StairBlock(ModBlocks.MUDBRICK.get().defaultBlockState(),
-                    BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MUDBRICK_SLAB = registerBlock("mudbrick_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> GOLD_ORNAMENT = registerBlock("gold_ornament",
@@ -544,9 +654,62 @@ public class ModBlocks {
     public static final DeferredBlock<SlabBlock> BYZANTINE_TILES_SLAB = registerBlock("byzantine_tiles_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
+    // --- NATURAL MUDBRICK DRYING PROGRESSION ---
+    public static final DeferredBlock<Block> MUDBRICK = registerBlock("mudbrick",
+            () -> new MudBlock(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> DRIED_MUDBRICK = registerBlock("dried_mudbrick",
+            () -> new MudBlock(() -> ModBlocks.MUDBRICK.get(), BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> DRYING_MUDBRICK = registerBlock("drying_mudbrick",
+            () -> new MudBlock(() -> ModBlocks.DRIED_MUDBRICK.get(), BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
     public static final DeferredBlock<Block> WET_MUDBRICK = registerBlock("wet_mudbrick",
+            () -> new MudBlock(() -> ModBlocks.DRYING_MUDBRICK.get(), BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+
+    // --- WAXED MUDBRICK VARIANTS (IMMUNE TO RANDOM TICKS) ---
+    public static final DeferredBlock<Block> WAXED_WET_MUDBRICK = registerBlock("waxed_wet_mudbrick",
+            () -> new MudBlock(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> WAXED_DRYING_MUDBRICK = registerBlock("waxed_drying_mudbrick",
+            () -> new MudBlock(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> WAXED_DRIED_MUDBRICK = registerBlock("waxed_dried_mudbrick",
+            () -> new MudBlock(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> WAXED_MUDBRICK = registerBlock("waxed_mudbrick",
+            () -> new MudBlock(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> SMOOTH_MUDBRICK = registerBlock("smooth_mudbrick",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> DECORATED_MUDBRICK = registerBlock("decorated_mudbrick",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<Block> ORNAMENTED_MUDBRICK = registerBlock("ornamented_mudbrick",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+
+    public static final DeferredBlock<WallBlock> MUDBRICK_WALL = registerBlock("mudbrick_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StairBlock> MUDBRICK_STAIRS = registerBlock("mudbrick_stairs",
+            () -> new StairBlock(ModBlocks.MUDBRICK.get().defaultBlockState(),
+                    BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<SlabBlock> MUDBRICK_SLAB = registerBlock("mudbrick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> CARVED_SANDSTONE = registerBlock("carved_sandstone",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -604,57 +767,6 @@ public class ModBlocks {
             "carved_ochre_sandstone_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)));
-
-    public static final DeferredBlock<Block> MILL_DIRT_PATH = registerBlock("mill_dirt_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_GRAVEL_PATH = registerBlock("mill_gravel_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_SANDSTONE_PATH = registerBlock("mill_sandstone_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_SLABS_PATH = registerBlock("mill_slabs_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_SLABS_GRAVEL_PATH = registerBlock("mill_slabs_gravel_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_OCHRE_PATH = registerBlock("mill_ochre_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<Block> MILL_SNOW_PATH = registerBlock("mill_snow_path",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
-
-    public static final DeferredBlock<SlabBlock> MILL_DIRT_PATH_SLAB = registerBlock("mill_dirt_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_GRAVEL_PATH_SLAB = registerBlock("mill_gravel_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_SANDSTONE_PATH_SLAB = registerBlock(
-            "mill_sandstone_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_SLABS_PATH_SLAB = registerBlock("mill_slabs_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_SLABS_GRAVEL_PATH_SLAB = registerBlock(
-            "mill_slabs_gravel_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_OCHRE_PATH_SLAB = registerBlock("mill_ochre_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<SlabBlock> MILL_SNOW_PATH_SLAB = registerBlock("mill_snow_path_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> ALCHEMIST_EXPLOSIVE = registerBlock("alchemist_explosive",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -719,13 +831,28 @@ public class ModBlocks {
             () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()
                     .sound(SoundType.SNOW)));
 
-    public static final DeferredBlock<Block> INUIT_CARVING = registerBlock("inuit_carving",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final DeferredBlock<Block> SHOUT = registerBlock("shout",
+            () -> new ShoutPanelBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()
+                    .sound(SoundType.SNOW)));
 
-    public static final DeferredBlock<Block> FIRE_PIT = registerBlock("fire_pit",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final DeferredBlock<Block> INUIT_CARVING = registerBlock("inuit_carving",
+            () -> new InuitCarving(BlockBehaviour.Properties.of()
+                    .strength(4f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)
+                    .noOcclusion() // Tells the engine not to hide adjacent faces
+                    .noOcclusion() // (Ensure this is applied cleanly)
+                    .isViewBlocking((state, level, pos) -> false) // Allows light to pass through the empty air space
+                    .isSuffocating((state, level, pos) -> false)  // Prevents the block from suffocating mobs/causing black lighting artifacts
+            ));
+
+    public static final DeferredBlock<Block> INUIT_FIRE_PIT = registerBlock("inuit_fire_pit",
+            () -> new FirePit(BlockBehaviour.Properties.of()
+                    .strength(2.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion() // Disables aggressive optimization culling for transparent/complex models
+                    .lightLevel(state -> state.getValue(FirePit.LIT) ? 15 : 0)
+            ));
 
     public static final DeferredBlock<Block> GRAY_TILES = registerBlock("gray_tiles",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -738,6 +865,9 @@ public class ModBlocks {
     public static final DeferredBlock<SlabBlock> GRAY_TILES_SLAB = registerBlock("gray_tiles_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
+    public static final DeferredBlock<WallBlock> GRAY_TILES_WALL = registerBlock("gray_tiles_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
     public static final DeferredBlock<Block> GREEN_TILES = registerBlock("green_tiles",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
@@ -748,6 +878,9 @@ public class ModBlocks {
 
     public static final DeferredBlock<SlabBlock> GREEN_TILES_SLAB = registerBlock("green_tiles_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<WallBlock> GREEN_TILES_WALL = registerBlock("green_tiles_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BROWN_TILES = registerBlock("brown_tiles",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -760,16 +893,19 @@ public class ModBlocks {
     public static final DeferredBlock<SlabBlock> BROWN_TILES_SLAB = registerBlock("brown_tiles_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
+    public static final DeferredBlock<WallBlock> BROWN_TILES_WALL = registerBlock("brown_tiles_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
     public static final DeferredBlock<StainedGlassBlock> WHITE_STAINED_GLASS_WINDOWS = registerBlock("white_stained_glass_windows",
             () -> new StainedGlassBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
-    public static final DeferredBlock<StainedGlassPaneBlock> WHITE_STAINED_GLASS_PANE_WINDOWS = registerBlock("blue_stained_glass_pane_windows",
+    public static final DeferredBlock<StainedGlassPaneBlock> WHITE_STAINED_GLASS_PANE_WINDOWS = registerBlock("white_stained_glass_pane_windows",
             () -> new StainedGlassPaneBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> BLUE_STAINED_GLASS_WINDOWS = registerBlock("blue_stained_glass_windows",
             () -> new StainedGlassBlock(DyeColor.BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
-    public static final DeferredBlock<StainedGlassPaneBlock> BLUE_STAINED_GLASS_PANE_WINDOWS = registerBlock("white_stained_glass_pane_windows",
+    public static final DeferredBlock<StainedGlassPaneBlock> BLUE_STAINED_GLASS_PANE_WINDOWS = registerBlock("blue_stained_glass_pane_windows",
             () -> new StainedGlassPaneBlock(DyeColor.BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> RED_STAINED_GLASS_WINDOWS = registerBlock("red_stained_glass_windows",
@@ -778,6 +914,77 @@ public class ModBlocks {
     public static final DeferredBlock<StainedGlassPaneBlock> RED_STAINED_GLASS_PANE_WINDOWS = registerBlock("red_stained_glass_pane_windows",
             () -> new StainedGlassPaneBlock(DyeColor.RED, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
+    public static final DeferredBlock<StainedGlassBlock> BLACK_STAINED_GLASS_WINDOWS = registerBlock("black_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.BLACK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> BLACK_STAINED_GLASS_PANE_WINDOWS = registerBlock("black_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.BLACK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> BROWN_STAINED_GLASS_WINDOWS = registerBlock("brown_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.BROWN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> BROWN_STAINED_GLASS_PANE_WINDOWS = registerBlock("brown_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.BROWN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> CYAN_STAINED_GLASS_WINDOWS = registerBlock("cyan_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.CYAN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> CYAN_STAINED_GLASS_PANE_WINDOWS = registerBlock("cyan_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.CYAN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> GRAY_STAINED_GLASS_WINDOWS = registerBlock("gray_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.GRAY, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> GRAY_STAINED_GLASS_PANE_WINDOWS = registerBlock("gray_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.GRAY, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> GREEN_STAINED_GLASS_WINDOWS = registerBlock("green_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> GREEN_STAINED_GLASS_PANE_WINDOWS = registerBlock("green_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> LIGHT_BLUE_STAINED_GLASS_WINDOWS = registerBlock("light_blue_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.LIGHT_BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> LIGHT_BLUE_STAINED_GLASS_PANE_WINDOWS = registerBlock("light_blue_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.LIGHT_BLUE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> LIGHT_GRAY_STAINED_GLASS_WINDOWS = registerBlock("light_gray_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.LIGHT_GRAY, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> LIGHT_GRAY_STAINED_GLASS_PANE_WINDOWS = registerBlock("light_gray_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.LIGHT_GRAY, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> LIME_STAINED_GLASS_WINDOWS = registerBlock("lime_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.LIME, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> LIME_STAINED_GLASS_PANE_WINDOWS = registerBlock("lime_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.LIME, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> MAGENTA_STAINED_GLASS_WINDOWS = registerBlock("magenta_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.MAGENTA, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> MAGENTA_STAINED_GLASS_PANE_WINDOWS = registerBlock("magenta_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.MAGENTA, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> ORANGE_STAINED_GLASS_WINDOWS = registerBlock("orange_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.ORANGE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> ORANGE_STAINED_GLASS_PANE_WINDOWS = registerBlock("orange_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.ORANGE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> PINK_STAINED_GLASS_WINDOWS = registerBlock("pink_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> PINK_STAINED_GLASS_PANE_WINDOWS = registerBlock("pink_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassBlock> PURPLE_STAINED_GLASS_WINDOWS = registerBlock("purple_stained_glass_windows",
+            () -> new StainedGlassBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> PURPLE_STAINED_GLASS_PANE_WINDOWS = registerBlock("purple_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<StainedGlassBlock> YELLOW_STAINED_GLASS_WINDOWS = registerBlock("yellow_stained_glass_windows",
             () -> new StainedGlassBlock(DyeColor.YELLOW, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
@@ -799,8 +1006,12 @@ public class ModBlocks {
             () -> new StainedGlassPaneBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
 
-    public static final DeferredBlock<StainedGlassBlock> GREEN_BLUE_STAINED_GLASS_WINDOWS = registerBlock("green_blue_stained_glass_windows",
+    public static final DeferredBlock<StainedGlassBlock> GREEN_BLUE_SQUARE_STAINED_GLASS_WINDOWS = registerBlock("green_blue_square_stained_glass_windows",
             () -> new StainedGlassBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
+    public static final DeferredBlock<StainedGlassPaneBlock> GREEN_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS = registerBlock("green_blue_square_stained_glass_pane_windows",
+            () -> new StainedGlassPaneBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
+
 
     public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS = registerBlock("rosetta_stained_glass_windows",
             () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
@@ -829,13 +1040,11 @@ public class ModBlocks {
     public static final DeferredBlock<StainedGlassBlock> ROSETTA_STAINED_GLASS_WINDOWS_RIGHT = registerBlock("rosetta_stained_glass_windows_right",
             () -> new StainedGlassBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2f).noOcclusion().requiresCorrectToolForDrops()));
 
-    public static final DeferredBlock<StainedGlassBlock> PAPER_WALL = registerBlock("paper_wall",
-            () -> new StainedGlassBlock(null, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
+    public static final DeferredBlock<StainedGlassPaneBlock> PAPER_WALL = registerBlock("paper_wall",
+            () -> new StainedGlassPaneBlock(null,BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<IronBarsBlock> WOODEN_BARS = registerBlock("wooden_bars",
             () -> new IronBarsBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));
-
 
     public static final DeferredBlock<IronBarsBlock> DARK_WOODEN_BARS = registerBlock("dark_wooden_bars",
             () -> new IronBarsBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops()));

@@ -45,6 +45,8 @@ neoForge {
     runs {
         client {
             client()
+            // ADD THIS LINE HERE: Allocates 3 Gigabytes of RAM to your dev environment
+            jvmArgument "-Xmx3g"
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "simplemod:block/byzantine_tiles_slab"
+    },
+    "type=double": {
+      "model": "simplemod:block/byzantine_tiles"
+    },
+    "type=top": {
+      "model": "simplemod:block/byzantine_tiles_slab_top"
+    }
+  }
+}

@@ -144,6 +144,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicDirectoryItem(ModItems.MAIZE.get(),  "millenaire");
 
         basicDirectoryItem(ModItems.SUMMONING_WAND.get(),  "millenaire");
+        basicDirectoryItem(ModItems.BRICK_MOULD.get(),  "millenaire");
 
         handheldDirectoryItem(ModItems.NORMAN_AXE.get(), "millenaire");
         handheldDirectoryItem(ModItems.NORMAN_HOE.get(), "millenaire");
@@ -215,8 +216,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         wallDirectoryItem(ModBlocks.SILVER_PAINTED_WALL, ModBlocks.SILVER_PAINTED_BRICK, "millenaire");
         wallDirectoryItem(ModBlocks.WHITE_PAINTED_WALL, ModBlocks.WHITE_PAINTED_BRICK, "millenaire");
         wallDirectoryItem(ModBlocks.YELLOW_PAINTED_WALL, ModBlocks.YELLOW_PAINTED_BRICK, "millenaire");
+        wallDirectoryItem(ModBlocks.MUDBRICK_WALL, ModBlocks.MUDBRICK, "millenaire");
 
-
+        // Entities
+        withExistingParent(ModItems.BEAVER_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
 
     }

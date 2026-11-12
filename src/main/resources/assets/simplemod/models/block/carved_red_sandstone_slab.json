@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "simplemod:block/millenaire/sandstone_red_clean",
+    "side": "simplemod:block/millenaire/sandstone_red_carved",
+    "top": "simplemod:block/millenaire/sandstone_red_clean"
+  }
+}

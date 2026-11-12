@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "simplemod:block/dirt_path_mill_dirt_slab"
+    },
+    "type=double": {
+      "model": "simplemod:block/dirt_path_mill_dirt"
+    },
+    "type=top": {
+      "model": "simplemod:block/dirt_path_mill_dirt_slab_top"
+    }
+  }
+}

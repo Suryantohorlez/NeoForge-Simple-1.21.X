@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -18,19 +19,18 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.npc.VillagerData;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.entity.npc.VillagerType;
+import net.minecraft.world.entity.npc.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import org.jetbrains.annotations.Nullable;
 
 import static net.minecraft.world.entity.npc.VillagerType.*;
 
 
-public class GuardVillager extends AbstractIllager implements CrossbowAttackMob {
+public class GuardVillager extends AbstractVillager implements CrossbowAttackMob {
 
     private static final EntityDataAccessor<Boolean> IS_CHARGING_CROSSBOW =
             SynchedEntityData.defineId(GuardVillager.class, EntityDataSerializers.BOOLEAN);
@@ -42,6 +42,23 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.CROSSBOW));
         this.setCanPickUpLoot(true); // prevents picking up banners
     }
+
+    /*
+     TODO: make villagers turn into guards and other classes depending of a block like, armor rack, weapon rack etc
+     TODO: make them wear armor or give custom guard, archer, lumberjack, Swordman profession clothes
+     */
+
+    public static enum Pose {
+        CROSSED,
+        ATTACKING,
+        SPELLCASTING,
+        BOW_AND_ARROW,
+        CROSSBOW_HOLD,
+        CROSSBOW_CHARGE,
+        CELEBRATING,
+        NEUTRAL;
+    }
+
 
     // Attributes
     public static AttributeSupplier.Builder createAttributes() {
@@ -56,28 +73,31 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new RangedCrossbowAttackGoal<>(this, 1.0D, 8.0F));
+
+        // Priority 1: The Crossbow Goal
+        // Increase the range (8.0F is very short; vanilla Pillagers use 12.0F - 15.0F)
+        this.goalSelector.addGoal(1, new RangedCrossbowAttackGoal<>(this, 1.0D, 12.0F));
+
+        // Add this: It forces the Guard to actually move toward the enemy if they are too far
+        this.goalSelector.addGoal(2, new MoveTowardsTargetGoal(this, 0.9D, 12.0F));
+
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8D));
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Villager.class, 8.0F));
-        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
-        // Target hostile mobs
-        this.targetSelector.addGoal(1,
-                new HurtByTargetGoal(this).setAlertOthers(GuardVillager.class));
-        this.targetSelector.addGoal(2,
-                new NearestAttackableTargetGoal<>(this, Monster.class, true,
-                        target -> !(target instanceof GuardVillager)));
-        this.targetSelector.addGoal(3,
-                new NearestAttackableTargetGoal<>(this, AbstractIllager.class, true));
-        this.targetSelector.addGoal(4,
-                new NearestAttackableTargetGoal<>(this, Slime.class, true));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers(GuardVillager.class));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true));
     }
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(IS_CHARGING_CROSSBOW, false);
         builder.define(DATA_GUARD_DATA, new VillagerData(VillagerType.PLAINS, VillagerProfession.NONE, 1));
+    }
+
+    @Override
+    protected void rewardTradeXp(MerchantOffer merchantOffer) {
+
     }
 
     // VillagerData access
@@ -97,15 +117,7 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
         this.entityData.set(DATA_GUARD_DATA, data);
     }
 
-    @Override
-    public void applyRaidBuffs(ServerLevel serverLevel, int i, boolean b) {
 
-    }
-
-    @Override
-    public SoundEvent getCelebrateSound() {
-        return null;
-    }
 
     // Friendly behaviour
     @Override
@@ -120,6 +132,12 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
 
 
         return super.isAlliedTo(entity);
+    }
+
+    @Override
+    public boolean isSensitiveToWater() {
+        // Just a dummy check some mobs use, but doesn't affect much else
+        return false;
     }
 
     // Crossbow shooting
@@ -143,23 +161,26 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
         return weapon instanceof CrossbowItem;
     }
 
+    public boolean isCharging() {
+        return this.entityData.get(IS_CHARGING_CROSSBOW);
+    }
+
     // Arm pose
-    @Override
-    public IllagerArmPose getArmPose() {
-        ItemStack stack = this.getMainHandItem();
-        if (this.isChargingCrossbow()) {
-            return IllagerArmPose.CROSSBOW_CHARGE;
+    public Pose getArmPose() {
+        if (this.isCharging()) {
+            return Pose.CROSSBOW_CHARGE;
         }
 
+        ItemStack stack = this.getMainHandItem();
         if (stack.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(stack)) {
-            return IllagerArmPose.CROSSBOW_HOLD;
+            return Pose.CROSSBOW_HOLD;
         }
 
         if (this.isAggressive()) {
-            return IllagerArmPose.ATTACKING;
+            return Pose.ATTACKING;
         }
 
-        return IllagerArmPose.NEUTRAL;
+        return Pose.NEUTRAL;
     }
 
     private boolean isChargingCrossbow() {
@@ -168,7 +189,33 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
 
     @Override
     public boolean canBeSeenAsEnemy() {
-        return false;
+        return true; // Change this to true!
+    }
+
+    public void aiStep() {  
+        super.aiStep();
+
+        if (!this.level().isClientSide) {
+            // If we have a target, force aggressive state so the Crossbow AI ticks
+            if (this.getTarget() != null) {
+                this.setAggressive(true);
+            } else {
+                // Only stop being aggressive if we aren't mid-charge
+                if (!this.isCharging()) {
+                    this.setAggressive(false);
+                }
+            }
+        }
+    }
+
+    @Override
+    public ItemStack getProjectile(ItemStack weaponStack) {
+        if (weaponStack.getItem() instanceof ProjectileWeaponItem) {
+            // This tells the AI that even if the Guard's inventory is empty,
+            // it can "find" an arrow to shoot.
+            return new ItemStack(Items.ARROW);
+        }
+        return ItemStack.EMPTY;
     }
 
     @Override
@@ -179,6 +226,11 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
         );
 
         return spawnData;
+    }
+
+    @Override
+    public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
+        return null;
     }
 
     @Override
@@ -197,6 +249,11 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
         int level = tag.getInt("GuardLevel");
 
         this.setGuardData(new VillagerData(type, profession, level));
+    }
+
+    @Override
+    protected void updateTrades() {
+
     }
 
     @Override
@@ -290,4 +347,5 @@ public class GuardVillager extends AbstractIllager implements CrossbowAttackMob 
 
         return false;
     }
+
 }

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "simplemod:block/panel" },
+    "facing=east":  { "model": "simplemod:block/panel", "y": 90 },
+    "facing=south": { "model": "simplemod:block/panel", "y": 180 },
+    "facing=west":  { "model": "simplemod:block/panel", "y": 270 }
+  }
+}

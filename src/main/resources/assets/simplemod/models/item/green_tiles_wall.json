@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "simplemod:block/millenaire/green_tiles_0"
+  }
+}

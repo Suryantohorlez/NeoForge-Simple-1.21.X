@@ -1,0 +1,7 @@
+{
+  "values": {
+    "simplemod:waxed_wet_mudbrick": {
+      "unwaxed": "simplemod:wet_mudbrick"
+    }
+  }
+}

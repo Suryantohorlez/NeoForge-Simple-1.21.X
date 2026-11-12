@@ -2,6 +2,7 @@ package net.hioenurs.simplemod.item;
 
 import net.hioenurs.simplemod.SimpleMod;
 import net.hioenurs.simplemod.block.ModBlocks;
+import net.hioenurs.simplemod.entity.ModEntities;
 import net.hioenurs.simplemod.item.custom.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -9,6 +10,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -102,6 +104,8 @@ public class ModItems {
             () -> new BiomeChangeItem(new Item.Properties().durability(32)));
     public static final DeferredItem<Item> STONE_HAMMER = ITEMS.register("stone_hammer",
             () -> new BridgeBuildItem(new Item.Properties().durability(32)));
+    public static final DeferredItem<Item> STRUCTURE_BUILDER = ITEMS.register("structure_builder",
+            () -> new StructureBuilderItem(new Item.Properties().durability(32)));
 
     //Custom fruits
     public static final DeferredItem<Item> GREEN_APPLE = ITEMS.register("green_apple",
@@ -163,14 +167,20 @@ public class ModItems {
 
 
     //Millenaire
+    public static final DeferredItem<Item> THATCH_BED_ITEM = ITEMS.register("thatch_bed",
+            () -> new BlockMillBedItem(ModBlocks.THATCH_BED.get(), new Item.Properties()));
+
+    public static final DeferredItem<Item> CHARPOY_BED_ITEM = ITEMS.register("charpoy_bed",
+            () -> new BlockMillBedItem(ModBlocks.CHARPOY_BED.get(), new Item.Properties()));
+
     public static final DeferredItem<Item> MILLENAIRE_CHERRIES = ITEMS.register("cherries",
             () -> new Item(new Item.Properties().food(Foods.TROPICAL_FISH)));
 
     public static final DeferredItem<Item> SUMMONING_WAND = ITEMS.register("summoning_wand",
             () -> new SummoningWandItem(new Item.Properties().durability(32)));
 
-    //public static final DeferredItem<Item> NEGATION_WAND = ITEMS.register("negation_wand",
-      //      () -> new NegationWandItem(new Item.Properties()));
+    public static final DeferredItem<Item> NEGATION_WAND = ITEMS.register("negation_wand",
+            () -> new NegationWandItem(new Item.Properties().durability(32)));
 
     public static final DeferredItem<Item> PURSE =  ITEMS.register("purse",
             () -> new Item(new Item.Properties()));
@@ -425,7 +435,7 @@ public class ModItems {
             () -> new Item(new Item.Properties().food(Foods.COOKED_BEEF)));
 
     public static final DeferredItem<Item> BRICK_MOULD = ITEMS.register("brick_mould",
-            () -> new Item(new Item.Properties()));
+            () -> new BrickMouldItem(new Item.Properties()));
 
     public static final DeferredItem<Item> RASGULLA = ITEMS.register("rasgulla",
             () -> new Item(new Item.Properties().food(Foods.COOKIE)));
@@ -633,6 +643,19 @@ public class ModItems {
                             .stacksTo(1)
                             .rarity(Rarity.UNCOMMON)
             ));
+
+    public static final DeferredItem<Item> HORDE_LOGO_BANNER_PATTERN = ITEMS.register("horde_logo_banner_pattern",
+            () -> new BannerPatternItem(
+                    TagKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath("simplemod", "pattern_item/horde_logo")),
+                    new Item.Properties()
+                            .stacksTo(1)
+                            .rarity(Rarity.UNCOMMON)
+            ));
+
+    // ENTITIES SPAWN EGGS
+    public static final DeferredItem<Item> BEAVER_SPAWN_EGG = ITEMS.register("beaver_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.BEAVER, 0x3d251e, 0x765341,
+                    new Item.Properties()));
 
 
 

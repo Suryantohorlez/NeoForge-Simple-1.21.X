@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "simplemod:block/green_tiles_slab"
+    },
+    "type=double": {
+      "model": "simplemod:block/green_tiles"
+    },
+    "type=top": {
+      "model": "simplemod:block/green_tiles_slab_top"
+    }
+  }
+}

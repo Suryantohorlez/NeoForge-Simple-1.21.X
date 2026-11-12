@@ -1,0 +1,24 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "layer0": "simplemod:block/millenaire/byzantine_tiles_top_z",
+    "layer1": "simplemod:block/millenaire/byzantine_tiles_front_stone",
+    "layer2": "minecraft:block/stone_bricks",
+    "layer3": "simplemod:block/millenaire/byzantine_tiles_side_stone",
+    "particle": "simplemod:block/millenaire/byzantine_tiles_top"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer1" },
+        "east":  { "texture": "#layer3" },
+        "south": { "texture": "#layer1" },
+        "west":  { "texture": "#layer3" },
+        "up":    { "texture": "#layer0" },
+        "down":  { "texture": "#layer2" }
+      }
+    }
+  ]
+}

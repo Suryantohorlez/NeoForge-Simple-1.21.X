@@ -6,6 +6,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal;
+import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -39,14 +40,14 @@ public class ArcherVillager extends GuardVillager implements RangedAttackMob {
         return weapon instanceof BowItem;
     }
 
-    public IllagerArmPose getArmPose() {
+    public Pose getArmPose() {
         ItemStack stack = this.getMainHandItem();
 
         if (this.isAggressive()) {
-            return IllagerArmPose.BOW_AND_ARROW;
+            return Pose.BOW_AND_ARROW;
         }
 
-        return IllagerArmPose.NEUTRAL;
+        return Pose.NEUTRAL;
     }
 
     @Override

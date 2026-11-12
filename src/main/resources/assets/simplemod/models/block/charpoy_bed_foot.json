@@ -1,0 +1,23 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "bottom": "simplemod:block/millenaire/bed_charpoy",
+    "top": "simplemod:block/millenaire/bed_charpoy",
+    "side": "simplemod:block/millenaire/bed_charpoy_side",
+    "particle": "simplemod:block/millenaire/bed_charpoy"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 4, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top" },
+        "north": { "uv": [0, 12, 16, 16], "texture": "#side" },
+        "south": { "uv": [0, 12, 16, 16], "texture": "#side" },
+        "west":  { "uv": [0, 12, 16, 16], "texture": "#side" },
+        "east":  { "uv": [0, 12, 16, 16], "texture": "#side" }
+      }
+    }
+  ]
+}

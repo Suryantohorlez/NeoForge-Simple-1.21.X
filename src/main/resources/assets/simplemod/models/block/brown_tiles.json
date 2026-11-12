@@ -1,0 +1,24 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "layer0": "simplemod:block/millenaire/brown_tiles_0",
+    "layer1": "simplemod:block/millenaire/brown_tiles_90p",
+    "layer2": "simplemod:block/millenaire/brown_tiles_180",
+    "layer3": "simplemod:block/millenaire/brown_tiles_90n",
+    "particle": "simplemod:block/millenaire/brown_tiles_0"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "texture": "#layer2" },
+        "east":  { "texture": "#layer1" },
+        "south": { "texture": "#layer0" },
+        "west":  { "texture": "#layer3" },
+        "up":    { "texture": "#layer0" },
+        "down":  { "texture": "#layer0" }
+      }
+    }
+  ]
+}

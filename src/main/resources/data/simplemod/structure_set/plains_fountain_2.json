@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_fountain_2",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136486,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

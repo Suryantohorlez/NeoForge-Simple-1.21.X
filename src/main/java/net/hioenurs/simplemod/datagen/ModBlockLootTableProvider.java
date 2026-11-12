@@ -63,33 +63,47 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CIDER_MALUS_SAPLING.get());
 
         //millenaire
+        dropSelf(ModBlocks.THATCH_BED.get());
+        dropSelf(ModBlocks.CHARPOY_BED.get());
+        dropSelf(ModBlocks.DIRT_PATH_BRICK.get());
+        dropSelf(ModBlocks.DIRT_PATH_GRAVEL.get());
+        dropSelf(ModBlocks.DIRT_PATH_GRAVEL_STONE.get());
+        dropSelf(ModBlocks.DIRT_PATH_MILL_DIRT.get());
+        dropSelf(ModBlocks.DIRT_PATH_SNOW.get());
+        dropSelf(ModBlocks.DIRT_PATH_SANDSTONE.get());
+        dropSelf(ModBlocks.DIRT_PATH_STONE.get());
+        dropSelf(ModBlocks.DIRT_PATH_BRICK_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_GRAVEL_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_GRAVEL_STONE_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_MILL_DIRT_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_SNOW_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_SANDSTONE_SLAB.get());
+        dropSelf(ModBlocks.DIRT_PATH_STONE_SLAB.get());
+        dropSelf(ModBlocks.GRAY_TILES.get());
+        dropSelf(ModBlocks.GRAY_TILES_WALL.get());
+        dropSelf(ModBlocks.GRAY_TILES_STAIRS.get());
+        dropSelf(ModBlocks.GRAY_TILES_SLAB.get());
+        dropSelf(ModBlocks.GREEN_TILES.get());
+        dropSelf(ModBlocks.GREEN_TILES_WALL.get());
+        dropSelf(ModBlocks.GREEN_TILES_STAIRS.get());
+        dropSelf(ModBlocks.GREEN_TILES_SLAB.get());
+        dropSelf(ModBlocks.BROWN_TILES.get());
+        dropSelf(ModBlocks.BROWN_TILES_WALL.get());
+        dropSelf(ModBlocks.BROWN_TILES_STAIRS.get());
+        dropSelf(ModBlocks.BROWN_TILES_SLAB.get());
+        dropSelf(ModBlocks.WAXED_WET_MUDBRICK.get());
+        dropSelf(ModBlocks.WAXED_DRIED_MUDBRICK.get());
+        dropSelf(ModBlocks.WAXED_DRYING_MUDBRICK.get());
+        dropSelf(ModBlocks.WAXED_MUDBRICK.get());
         dropSelf(ModBlocks.MUDBRICK.get());
+        dropSelf(ModBlocks.WET_MUDBRICK.get());
+        dropSelf(ModBlocks.DRIED_MUDBRICK.get());
+        dropSelf(ModBlocks.DRYING_MUDBRICK.get());
         add(ModBlocks.MUDBRICK_SLAB.get(),
                 block -> createSlabItemTable(ModBlocks.MUDBRICK_SLAB.get()));
         dropSelf(ModBlocks.MUDBRICK_STAIRS.get());
         dropSelf(ModBlocks.MUDBRICK_WALL.get());
         dropSelf(ModBlocks.WET_MUDBRICK.get());
-        dropSelf(ModBlocks.MILL_DIRT_PATH.get());
-        add(ModBlocks.MILL_DIRT_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_DIRT_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_GRAVEL_PATH.get());
-        add(ModBlocks.MILL_GRAVEL_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_GRAVEL_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_SANDSTONE_PATH.get());
-        add(ModBlocks.MILL_SANDSTONE_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_SANDSTONE_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_SLABS_PATH.get());
-        add(ModBlocks.MILL_SLABS_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_SLABS_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_SLABS_GRAVEL_PATH.get());
-        add(ModBlocks.MILL_SLABS_GRAVEL_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_SLABS_GRAVEL_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_OCHRE_PATH.get());
-        add(ModBlocks.MILL_OCHRE_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_OCHRE_PATH_SLAB.get()));
-        dropSelf(ModBlocks.MILL_SNOW_PATH.get());
-        add(ModBlocks.MILL_SNOW_PATH_SLAB.get(),
-                block -> createSlabItemTable(ModBlocks.MILL_SNOW_PATH_SLAB.get()));
         dropSelf(ModBlocks.PLAIN_TIMBER_FRAME.get());
         dropSelf(ModBlocks.TIMBER_FRAME_STAIRS.get());
         add(ModBlocks.TIMBER_FRAME_SLAB.get(),
@@ -255,28 +269,61 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SNOW_BRICK.get());
         dropSelf(ModBlocks.SNOW_WALL.get());
         dropSelf(ModBlocks.INUIT_CARVING.get());
-        dropSelf(ModBlocks.FIRE_PIT.get());
+        dropSelf(ModBlocks.INUIT_FIRE_PIT.get());
         dropSelf(ModBlocks.CARVED_INDIAN_WINDOW.get());
         dropSelf(ModBlocks.DARK_WOODEN_BARS.get());
         dropSelf(ModBlocks.WOODEN_BARS.get());
         dropSelf(ModBlocks.CARVED_INDIAN_FRAME.get());
-        dropSelf(ModBlocks.PAPER_WALL.get());
+        dropWhenSilkTouch(ModBlocks.PAPER_WALL.get());
         dropWhenSilkTouch(ModBlocks.WHITE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BLACK_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BROWN_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.CYAN_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GRAY_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GREEN_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIGHT_BLUE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIGHT_GRAY_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIME_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.MAGENTA_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.ORANGE_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.PINK_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.PURPLE_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.RED_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.BLUE_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_RED_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_PANE_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GREEN_BLUE_SQUARE_STAINED_GLASS_PANE_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.WHITE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BLACK_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.BROWN_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.CYAN_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GRAY_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GREEN_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIGHT_BLUE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIGHT_GRAY_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.LIME_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.MAGENTA_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.ORANGE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.PINK_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.PURPLE_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.BLUE_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.GREEN_BLUE_SQUARE_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.RED_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.YELLOW_RED_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.RED_BLUE_SQUARE_STAINED_GLASS_WINDOWS.get());
-        dropWhenSilkTouch(ModBlocks.GREEN_BLUE_STAINED_GLASS_WINDOWS.get());
         dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_CENTER.get());
         dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_BOTTOM_CORNER.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT_TOP_CORNER.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_LEFT.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_TOP_CORNER.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_RIGHT_BOTTOM_CORNER.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_TOP.get());
+        dropWhenSilkTouch(ModBlocks.ROSETTA_STAINED_GLASS_WINDOWS_BOTTOM.get());
 
 
         LootItemCondition.Builder riceCondition = checkCropLootTable((ModCropBlock) ModBlocks.MILLENAIRE_RICE_CROP.get(), 1);

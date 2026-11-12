@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=south": { "model": "simplemod:block/inuit_carving", "y": 270 },
+        "facing=east":  { "model": "simplemod:block/inuit_carving", "y": 180 },
+        "facing=west":  { "model": "simplemod:block/inuit_carving" },
+        "facing=north": { "model": "simplemod:block/inuit_carving", "y": 90 }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "simplemod:block/carved_sandstone_slab"
+    },
+    "type=double": {
+      "model": "simplemod:block/carved_sandstone"
+    },
+    "type=top": {
+      "model": "simplemod:block/carved_sandstone_slab_top"
+    }
+  }
+}

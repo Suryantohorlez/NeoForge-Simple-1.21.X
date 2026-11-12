@@ -2,20 +2,14 @@ package net.hioenurs.simplemod.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.*;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class PaintedStainedGlassPaneBlock extends StainedGlassPaneBlock {
 
@@ -31,18 +25,13 @@ public class PaintedStainedGlassPaneBlock extends StainedGlassPaneBlock {
     public PaintedStainedGlassPaneBlock(DyeColor color, Properties props) {
         super(color, props);
         this.color = color;
-
-        this.registerDefaultState(this.defaultBlockState()
-                .setValue(NORTH, false)
-                .setValue(EAST, false)
-                .setValue(SOUTH, false)
-                .setValue(WEST, false)
-                .setValue(ROS_N, false)
-                .setValue(ROS_E, false)
-                .setValue(ROS_S, false)
-                .setValue(ROS_W, false)
-                .setValue(ROS_U, false)
-                .setValue(ROS_D, false));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(NORTH, false).setValue(EAST, false)
+                .setValue(SOUTH, false).setValue(WEST, false)
+                .setValue(WATERLOGGED, false)
+                .setValue(ROS_N, false).setValue(ROS_E, false)
+                .setValue(ROS_S, false).setValue(ROS_W, false)
+                .setValue(ROS_U, false).setValue(ROS_D, false));
     }
 
     @Override
@@ -53,55 +42,28 @@ public class PaintedStainedGlassPaneBlock extends StainedGlassPaneBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return updateAll(ctx.getLevel(), ctx.getClickedPos(), defaultBlockState());
+        return updateAll(ctx.getLevel(), ctx.getClickedPos(), super.getStateForPlacement(ctx));
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos,
-                                Block block, BlockPos fromPos, boolean isMoving) {
-        if (!level.isClientSide) {
-            level.setBlock(pos, updateAll(level, pos, state), 2);
-        }
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        // Inherit waterlogged logic from super, then apply Rosetta logic
+        BlockState updated = super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return updateAll(level, pos, updated);
     }
 
     private BlockState updateAll(LevelAccessor level, BlockPos pos, BlockState state) {
-
-        boolean north = connectsTo(level, pos.north());
-        boolean south = connectsTo(level, pos.south());
-        boolean east  = connectsTo(level, pos.east());
-        boolean west  = connectsTo(level, pos.west());
-
-        boolean sameN = same(level, pos.north());
-        boolean sameS = same(level, pos.south());
-        boolean sameE = same(level, pos.east());
-        boolean sameW = same(level, pos.west());
-        boolean sameU = same(level, pos.above());
-        boolean sameD = same(level, pos.below());
-
         return state
-                // vanilla geometry
-                .setValue(NORTH, north)
-                .setValue(SOUTH, south)
-                .setValue(EAST, east)
-                .setValue(WEST, west)
-
-                // rosetta logic
-                .setValue(ROS_N, sameN)
-                .setValue(ROS_S, sameS)
-                .setValue(ROS_E, sameE)
-                .setValue(ROS_W, sameW)
-                .setValue(ROS_U, sameU)
-                .setValue(ROS_D, sameD);
+                .setValue(ROS_N, isSame(level, pos.north()))
+                .setValue(ROS_S, isSame(level, pos.south()))
+                .setValue(ROS_E, isSame(level, pos.east()))
+                .setValue(ROS_W, isSame(level, pos.west()))
+                .setValue(ROS_U, isSame(level, pos.above()))
+                .setValue(ROS_D, isSame(level, pos.below()));
     }
 
-    private boolean same(LevelAccessor level, BlockPos pos) {
-        return level.getBlockState(pos).getBlock() instanceof PaintedStainedGlassPaneBlock pane
-                && pane.color == this.color;
-    }
-
-    // IMPORTANT: still connect to solid blocks visually
-    private boolean connectsTo(LevelAccessor level, BlockPos pos) {
+    private boolean isSame(LevelAccessor level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP) || same(level, pos);
+        return state.getBlock() instanceof PaintedStainedGlassPaneBlock pane && pane.color == this.color;
     }
 }

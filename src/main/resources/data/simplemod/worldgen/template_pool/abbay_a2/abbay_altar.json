@@ -1,0 +1,24 @@
+{
+  "name": "simplemod:abbay_a2/abbay_altar",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "simplemod:abbay_a2_altar_a",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 99,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "simplemod:abbay_a2_altar_b",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

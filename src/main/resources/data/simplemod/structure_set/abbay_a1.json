@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:abbay_a1",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136528,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

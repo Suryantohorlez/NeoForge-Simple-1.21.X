@@ -2,18 +2,21 @@ package net.hioenurs.simplemod;
 
 import com.mojang.logging.LogUtils;
 import net.hioenurs.simplemod.block.ModBlocks;
+import net.hioenurs.simplemod.block.entity.FirePitEntity;
+import net.hioenurs.simplemod.block.entity.ModBlockEntities;
 import net.hioenurs.simplemod.component.ModDataComponents;
 import net.hioenurs.simplemod.entity.ModEntities;
 import net.hioenurs.simplemod.event.BounceHandler;
 import net.hioenurs.simplemod.item.ModCreativeModeTabs;
 import net.hioenurs.simplemod.item.ModItems;
+import net.hioenurs.simplemod.screen.ModMenuTypes;
+import net.hioenurs.simplemod.util.BuildManager;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -36,6 +39,7 @@ public class SimpleMod {
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.addListener(BuildManager::onServerTick);
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
@@ -43,6 +47,8 @@ public class SimpleMod {
 
         ModDataComponents.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
 
 
         // Register the item to a creative tab
@@ -53,6 +59,7 @@ public class SimpleMod {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modEventBus.addListener(this::commonSetup);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -70,6 +77,7 @@ public class SimpleMod {
             event.accept(ModItems.HEARTH_STONE);
             event.accept(ModItems.PAINT_BRUSH);
             event.accept(ModItems.STONE_HAMMER);
+            event.accept(ModItems.STRUCTURE_BUILDER);
         }
 
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
@@ -82,8 +90,9 @@ public class SimpleMod {
             event.accept(ModItems.HALF_APPLE);
         }
 
-        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.ALLIANCE_LOGO_BANNER_PATTERN);
+            event.accept(ModItems.HORDE_LOGO_BANNER_PATTERN);
         }
     }
 

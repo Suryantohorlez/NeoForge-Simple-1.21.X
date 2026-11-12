@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "simplemod:block/millenaire/brown_tiles_180",
+    "side": "simplemod:block/millenaire/brown_tiles_90p",
+    "top": "simplemod:block/millenaire/brown_tiles_180"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "simplemod:plains_butcher_shop_2",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1642136481,
+    "spacing": 8,
+    "separation": 6,
+    "type": "minecraft:random_spread"
+  }
+}

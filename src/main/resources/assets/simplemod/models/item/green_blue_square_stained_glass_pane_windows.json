@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "simplemod:block/millenaire/green_blue_square_stained_glass_windows"
+  }
+}
